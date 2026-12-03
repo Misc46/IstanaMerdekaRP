@@ -1,0 +1,6 @@
+std = "roblox"
+
+[rules]
+global_usage = "allow"
+shadowing = "allow"
+roblox_manual_fromscale_or_fromoffset = "allow"

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#080d17"/>
+  <rect x="240" y="90" width="800" height="540" rx="14" fill="#0f1b2d" stroke="#c9a227" stroke-width="2"/>
+  <rect x="240" y="90" width="800" height="52" rx="14" fill="#182944"/>
+  <text x="268" y="122" fill="#c9a227" font-family="Segoe UI, sans-serif" font-size="19" font-weight="bold">CABINET &amp; MINISTRY PORTAL</text>
+  <text x="268" y="178" fill="#c9a227" font-family="Segoe UI, sans-serif" font-size="14" font-weight="bold">NATION METRICS: Economy 74% | Infrastructure 71% | Security 82% | Education 76% | Health 78%</text>
+  <rect x="268" y="200" width="744" height="48" rx="8" fill="#182944"/>
+  <text x="284" y="229" fill="#fff" font-family="Segoe UI" font-size="13">[Economy] Stabilize National Commodity Prices</text>
+  <rect x="890" y="209" width="106" height="30" rx="6" fill="#15803d"/><text x="943" y="229" fill="#fff" font-family="Segoe UI" font-size="12" font-weight="bold" text-anchor="middle">EXECUTE</text>
+  <rect x="268" y="258" width="744" height="48" rx="8" fill="#182944"/>
+  <text x="284" y="287" fill="#fff" font-family="Segoe UI" font-size="13">[Infrastructure] Review Jabodetabek Transit Corridor</text>
+  <rect x="890" y="267" width="106" height="30" rx="6" fill="#15803d"/><text x="943" y="287" fill="#fff" font-family="Segoe UI" font-size="12" font-weight="bold" text-anchor="middle">EXECUTE</text>
+  <text x="268" y="348" fill="#c9a227" font-family="Segoe UI, sans-serif" font-size="14" font-weight="bold">SUBMIT POLICY PROPOSAL TO RI-1</text>
+  <rect x="268" y="366" width="744" height="40" rx="6" fill="#182944"/><text x="284" y="391" fill="#94a3b8" font-family="Segoe UI" font-size="13">Proposal Title...</text>
+  <rect x="268" y="420" width="200" height="40" rx="6" fill="#c9a227"/><text x="368" y="445" fill="#0f1b2d" font-family="Segoe UI" font-size="13" font-weight="bold" text-anchor="middle">SUBMIT TO RI-1</text>
+</svg>

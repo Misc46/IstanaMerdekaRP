@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#080d17"/>
+  <rect x="260" y="100" width="760" height="520" rx="14" fill="#0f1b2d" stroke="#c9a227" stroke-width="2"/>
+  <rect x="260" y="100" width="760" height="52" rx="14" fill="#182944"/>
+  <text x="288" y="132" fill="#c9a227" font-family="Segoe UI, sans-serif" font-size="19" font-weight="bold">PEMILU PRESIDEN REPUBLIK INDONESIA</text>
+  <text x="288" y="186" fill="#22c55e" font-family="Segoe UI, sans-serif" font-size="15" font-weight="bold">CYCLE #2  •  CURRENT PHASE: VOTING (01:42 REMAINING)</text>
+  <rect x="288" y="214" width="704" height="56" rx="8" fill="#182944"/>
+  <text x="306" y="247" fill="#fff" font-family="Segoe UI" font-size="14">Candidate 01: Prabowo_RP (Koalisi Merah Putih) — Votes: 18</text>
+  <rect x="880" y="226" width="96" height="32" rx="6" fill="#b91c1c"/><text x="928" y="247" fill="#fff" font-family="Segoe UI" font-size="12" font-weight="bold" text-anchor="middle">VOTE</text>
+  <rect x="288" y="284" width="704" height="56" rx="8" fill="#182944"/>
+  <text x="306" y="317" fill="#fff" font-family="Segoe UI" font-size="14">Candidate 02: Nusantara_Lead (Koalisi Garuda) — Votes: 15</text>
+  <rect x="880" y="296" width="96" height="32" rx="6" fill="#b91c1c"/><text x="928" y="317" fill="#fff" font-family="Segoe UI" font-size="12" font-weight="bold" text-anchor="middle">VOTE</text>
+</svg>
