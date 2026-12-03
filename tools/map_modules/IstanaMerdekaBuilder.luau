@@ -185,7 +185,12 @@ function IstanaMerdekaBuilder.build(mapFolder: any)
         Color = white,
         Parent = complex,
     })
-    GeometryHelper.addSign(pediment, "ISTANA MERDEKA • REPUBLIK INDONESIA", white, gold)
+    GeometryHelper.addSign(
+        pediment,
+        "ISTANA MERDEKA • REPUBLIK INDONESIA",
+        white,
+        roblox.Color3.fromRGB(15, 27, 45)
+    )
 
     -- 12 Iconic Front Colonial Pillars + Terrace Balustrade
     for i = 0, 11 do

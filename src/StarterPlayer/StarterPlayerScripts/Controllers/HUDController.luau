@@ -152,7 +152,7 @@ function Controller.init(screenGui: ScreenGui, initialState: any, callbacks: { [
     -- Bottom XP Bar
     local xpBg = Instance.new("Frame")
     xpBg.AnchorPoint = Vector2.new(0.5, 1)
-    xpBg.Position = UDim2.new(0.5, 0, 1, -64)
+    xpBg.Position = UDim2.new(0.5, 0, 1, -134)
     xpBg.Size = UDim2.new(0, 460, 0, 20)
     xpBg.BackgroundColor3 = ThemeConfig.Colors.Navy
     xpBg.Parent = screenGui
@@ -172,7 +172,7 @@ function Controller.init(screenGui: ScreenGui, initialState: any, callbacks: { [
     -- Bottom Quick Action Dock (Role-Aware, Auto-Sized)
     local dock = Instance.new("Frame")
     dock.AnchorPoint = Vector2.new(0.5, 1)
-    dock.Position = UDim2.new(0.5, 0, 1, -12)
+    dock.Position = UDim2.new(0.5, 0, 1, -84)
     dock.Size = UDim2.new(0, 0, 0, 44)
     dock.AutomaticSize = Enum.AutomaticSize.X
     dock.BackgroundColor3 = ThemeConfig.Colors.Navy

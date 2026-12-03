@@ -264,27 +264,55 @@ function GovernmentDistrictBuilder.build(mapFolder: any)
         1,
         "Spawn_DPR"
     )
-    for i = 0, 3 do
-        local tilt = 10 + i * 5
+    GeometryHelper.makePart({
+        Name = "DPR_GlassAtrium",
+        Size = roblox.Vector3.new(76, 17, 70),
+        Position = roblox.Vector3.new(-340, 42.5, 360),
+        Color = roblox.Color3.fromRGB(74, 118, 152),
+        Material = roblox.Enum.Material.Glass,
+        Transparency = 0.25,
+        Parent = dpr,
+    })
+    for i = 1, 6 do
+        local t0 = (i - 1) / 6
+        local t1 = i / 6
+        local x0 = -394 + 52 * t0
+        local y0 = 34.5 + 26 * math.sin(t0 * math.pi / 2)
+        local x1 = -394 + 52 * t1
+        local y1 = 34.5 + 26 * math.sin(t1 * math.pi / 2)
+        local dx = x1 - x0
+        local dy = y1 - y0
+        local segLen = math.sqrt(dx * dx + dy * dy) + 0.6
+        local mx = (x0 + x1) / 2
+        local my = (y0 + y1) / 2
+        local ang = math.atan2(dy, dx)
+
         GeometryHelper.makePart({
             Name = "DPR_ShellL_" .. tostring(i),
-            Size = roblox.Vector3.new(12, 22 - i * 2, 74),
-            CFrame = roblox.CFrame.new(-386 + i * 10.5, 38 + i * 4.5, 360)
-                * roblox.CFrame.Angles(0, 0, math.rad(tilt)),
+            Size = roblox.Vector3.new(segLen, 2.2, 76),
+            CFrame = roblox.CFrame.new(mx, my, 360) * roblox.CFrame.Angles(0, 0, ang),
             Color = greenRoof,
             Material = roblox.Enum.Material.Metal,
             Parent = dpr,
         })
         GeometryHelper.makePart({
             Name = "DPR_ShellR_" .. tostring(i),
-            Size = roblox.Vector3.new(12, 22 - i * 2, 74),
-            CFrame = roblox.CFrame.new(-294 - i * 10.5, 38 + i * 4.5, 360)
-                * roblox.CFrame.Angles(0, 0, math.rad(-tilt)),
+            Size = roblox.Vector3.new(segLen, 2.2, 76),
+            CFrame = roblox.CFrame.new(-680 - mx, my, 360) * roblox.CFrame.Angles(0, 0, -ang),
             Color = greenRoof,
             Material = roblox.Enum.Material.Metal,
             Parent = dpr,
         })
     end
+    GeometryHelper.makePart({
+        Name = "DPR_SkylightSpine",
+        Size = roblox.Vector3.new(5.5, 2.0, 72),
+        Position = roblox.Vector3.new(-340, 60.8, 360),
+        Color = roblox.Color3.fromRGB(165, 210, 238),
+        Material = roblox.Enum.Material.Glass,
+        Transparency = 0.2,
+        Parent = dpr,
+    })
     for row = 0, 2 do
         GeometryHelper.buildSeat(
             dpr,

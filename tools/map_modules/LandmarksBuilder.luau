@@ -11,16 +11,60 @@ local GeometryHelper = require("./GeometryHelper")
 
 local LandmarksBuilder = {}
 
-local function buildRoadWithCurbs(
+local function buildSidewalkSegments(
+    parent: any,
+    name: string,
+    alongZ: boolean,
+    fixedCoord: number,
+    rangeStart: number,
+    rangeEnd: number,
+    gaps: { { number } }
+)
+    local curbColor = roblox.Color3.fromRGB(194, 194, 188)
+    local spans: { { number } } = {}
+    local cur = rangeStart
+    for _, gap in ipairs(gaps) do
+        local gs, ge = gap[1], gap[2]
+        if gs > cur + 0.5 then
+            table.insert(spans, { cur, gs })
+        end
+        if ge > cur then
+            cur = ge
+        end
+    end
+    if rangeEnd > cur + 0.5 then
+        table.insert(spans, { cur, rangeEnd })
+    end
+
+    for idx, span in ipairs(spans) do
+        local s0, s1 = span[1], span[2]
+        local len = s1 - s0
+        local mid = (s0 + s1) / 2
+        local size = if alongZ then roblox.Vector3.new(6, 0.56, len) else roblox.Vector3.new(len, 0.56, 6)
+        local pos = if alongZ
+            then roblox.Vector3.new(fixedCoord, 0.28, mid)
+            else roblox.Vector3.new(mid, 0.28, fixedCoord)
+        GeometryHelper.makePart({
+            Name = name .. "_" .. tostring(idx),
+            Size = size,
+            CFrame = roblox.CFrame.new(pos),
+            Color = curbColor,
+            Material = roblox.Enum.Material.Concrete,
+            Parent = parent,
+        })
+    end
+end
+
+local function buildRoadWithDashes(
     parent: any,
     name: string,
     pos: any,
     length: number,
     width: number,
-    alongZ: boolean
+    alongZ: boolean,
+    dashSkipIntervals: { { number } }?
 )
     local roadColor = roblox.Color3.fromRGB(45, 48, 54)
-    local curbColor = roblox.Color3.fromRGB(190, 190, 186)
     local rot = if alongZ then math.rad(90) else 0
     local cf = roblox.CFrame.new(pos) * roblox.CFrame.Angles(0, rot, 0)
 
@@ -32,29 +76,81 @@ local function buildRoadWithCurbs(
         Material = roblox.Enum.Material.Asphalt,
         Parent = parent,
     })
-    for _, side in ipairs({ -1, 1 }) do
-        GeometryHelper.makePart({
-            Name = name .. "_Sidewalk",
-            Size = roblox.Vector3.new(length, 0.65, 6),
-            CFrame = cf * roblox.CFrame.new(0, 0.325, side * (width / 2 + 3)),
-            Color = curbColor,
-            Material = roblox.Enum.Material.Concrete,
-            Parent = parent,
-        })
-    end
+
     local step = 28
     local xCur = -length / 2 + 16
+    local baseCoord = if alongZ then pos.Z else pos.X
+    local dashTopY = if alongZ then 0.45 else 0.41
     while xCur < length / 2 - 16 do
+        local worldAxis = baseCoord + (if alongZ then -xCur else xCur)
+        local skip = false
+        if dashSkipIntervals then
+            for _, iv in ipairs(dashSkipIntervals) do
+                if worldAxis >= iv[1] and worldAxis <= iv[2] then
+                    skip = true
+                    break
+                end
+            end
+        end
+        if not skip then
+            GeometryHelper.makePart({
+                Name = name .. "_Dash",
+                Size = roblox.Vector3.new(12, 0.06, 1.0),
+                CFrame = cf * roblox.CFrame.new(xCur, dashTopY, 0),
+                Color = roblox.Color3.fromRGB(248, 250, 252),
+                Material = roblox.Enum.Material.SmoothPlastic,
+                CanCollide = false,
+                Parent = parent,
+            })
+        end
+        xCur += step
+    end
+end
+
+local function buildCrosswalk(
+    parent: any,
+    name: string,
+    center: any,
+    width: number,
+    alongZ: boolean,
+    topY: number
+)
+    local rot = if alongZ then math.rad(90) else 0
+    local cf = roblox.CFrame.new(center) * roblox.CFrame.Angles(0, rot, 0)
+    local stripes = math.floor(width / 5) - 1
+    local startZ = -((stripes - 1) * 4.5) / 2
+    for i = 0, stripes - 1 do
         GeometryHelper.makePart({
-            Name = name .. "_Dash",
-            Size = roblox.Vector3.new(12, 0.1, 1.0),
-            CFrame = cf * roblox.CFrame.new(xCur, 0.45, 0),
-            Color = roblox.Color3.fromRGB(248, 250, 252),
+            Name = name .. "_" .. tostring(i + 1),
+            Size = roblox.Vector3.new(6, 0.06, 2.2),
+            CFrame = cf * roblox.CFrame.new(0, topY - 0.03, startZ + i * 4.5),
+            Color = roblox.Color3.fromRGB(245, 247, 250),
+            Material = roblox.Enum.Material.SmoothPlastic,
             CanCollide = false,
             Parent = parent,
         })
-        xCur += step
     end
+end
+
+local function buildDriveway(
+    parent: any,
+    name: string,
+    pos: any,
+    length: number,
+    width: number,
+    alongZ: boolean
+)
+    local roadColor = roblox.Color3.fromRGB(48, 52, 58)
+    local rot = if alongZ then math.rad(90) else 0
+    local cf = roblox.CFrame.new(pos) * roblox.CFrame.Angles(0, rot, 0)
+    GeometryHelper.makePart({
+        Name = name,
+        Size = roblox.Vector3.new(length, 0.34, width),
+        CFrame = cf * roblox.CFrame.new(0, 0.17, 0),
+        Color = roadColor,
+        Material = roblox.Enum.Material.Asphalt,
+        Parent = parent,
+    })
 end
 
 local function buildSkylineTower(
@@ -109,35 +205,163 @@ function LandmarksBuilder.build(mapFolder: any)
         Parent = landmarks,
     })
 
-    buildRoadWithCurbs(landmarks, "Jalan_MedanMerdekaUtara", roblox.Vector3.new(0, 0, 112), 514, 34, false)
-    buildRoadWithCurbs(landmarks, "Jalan_Veteran", roblox.Vector3.new(0, 0, -210), 514, 30, false)
-    buildRoadWithCurbs(landmarks, "Jalan_MedanMerdekaSelatan", roblox.Vector3.new(0, 0, 420), 514, 34, false)
-    buildRoadWithCurbs(
+    local ewSkip = { { -262, -214 }, { 214, 262 } }
+    local nsSkip = { { -232, -188 }, { 88, 136 }, { 396, 444 } }
+
+    buildRoadWithDashes(
+        landmarks,
+        "Jalan_MedanMerdekaUtara",
+        roblox.Vector3.new(0, 0, 112),
+        514,
+        34,
+        false,
+        ewSkip
+    )
+    buildRoadWithDashes(landmarks, "Jalan_Veteran", roblox.Vector3.new(0, 0, -210), 514, 30, false, ewSkip)
+    buildRoadWithDashes(
+        landmarks,
+        "Jalan_MedanMerdekaSelatan",
+        roblox.Vector3.new(0, 0, 420),
+        514,
+        34,
+        false,
+        ewSkip
+    )
+    buildRoadWithDashes(
         landmarks,
         "Jalan_MedanMerdekaBarat",
         roblox.Vector3.new(-240, 0.04, 100),
         820,
         34,
-        true
+        true,
+        nsSkip
     )
-    buildRoadWithCurbs(
+    buildRoadWithDashes(
         landmarks,
         "Jalan_MedanMerdekaTimur",
         roblox.Vector3.new(240, 0.04, 100),
         820,
         34,
-        true
+        true,
+        nsSkip
     )
 
-    buildRoadWithCurbs(landmarks, "Driveway_IstanaSouth", roblox.Vector3.new(0, -0.04, 92), 16, 22, true)
-    buildRoadWithCurbs(landmarks, "Driveway_IstanaEast", roblox.Vector3.new(196, -0.04, 20), 50, 22, false)
-    buildRoadWithCurbs(landmarks, "Driveway_Ministry", roblox.Vector3.new(-278, -0.04, -40), 42, 22, false)
-    buildRoadWithCurbs(landmarks, "Driveway_DPR", roblox.Vector3.new(-278, -0.04, 360), 42, 26, false)
-    buildRoadWithCurbs(landmarks, "Driveway_Polri", roblox.Vector3.new(278, -0.04, -60), 42, 24, false)
-    buildRoadWithCurbs(landmarks, "Driveway_TNI", roblox.Vector3.new(278, -0.04, 120), 42, 24, false)
-    buildRoadWithCurbs(landmarks, "Driveway_Press", roblox.Vector3.new(278, -0.04, 290), 42, 22, false)
-    buildRoadWithCurbs(landmarks, "Driveway_Hotel", roblox.Vector3.new(-115, -0.04, -234), 24, 22, true)
-    buildRoadWithCurbs(landmarks, "Driveway_KPU", roblox.Vector3.new(115, -0.04, -234), 24, 22, true)
+    -- Segmented sidewalks: stopped cleanly outside intersections & driveways (zero Z-fighting or cut-throughs)
+    buildSidewalkSegments(landmarks, "Sidewalk_UtaraN", false, 92, -223, 223, { { -18, 18 } })
+    buildSidewalkSegments(landmarks, "Sidewalk_UtaraS", false, 132, -223, 223, {})
+    buildSidewalkSegments(
+        landmarks,
+        "Sidewalk_VeteranN",
+        false,
+        -228,
+        -223,
+        223,
+        { { -127, -103 }, { 103, 127 } }
+    )
+    buildSidewalkSegments(landmarks, "Sidewalk_VeteranS", false, -192, -223, 223, {})
+    buildSidewalkSegments(landmarks, "Sidewalk_SelatanN", false, 400, -223, 223, {})
+    buildSidewalkSegments(landmarks, "Sidewalk_SelatanS", false, 440, -223, 223, {})
+
+    buildSidewalkSegments(landmarks, "Sidewalk_BaratE", true, -220, -310, 510, {
+        { -231, -189 },
+        { 89, 135 },
+        { 397, 443 },
+    })
+    buildSidewalkSegments(landmarks, "Sidewalk_BaratW", true, -260, -310, 510, {
+        { -52, -28 },
+        { 346, 374 },
+    })
+    buildSidewalkSegments(landmarks, "Sidewalk_TimurW", true, 220, -310, 510, {
+        { -231, -189 },
+        { 8, 32 },
+        { 89, 135 },
+        { 397, 443 },
+    })
+    buildSidewalkSegments(landmarks, "Sidewalk_TimurE", true, 260, -310, 510, {
+        { -73, -47 },
+        { 107, 133 },
+        { 278, 302 },
+    })
+
+    for _, iz in ipairs({ -210, 112, 420 }) do
+        local w = if iz == -210 then 28 else 32
+        buildCrosswalk(
+            landmarks,
+            "Crosswalk_BaratE_" .. tostring(iz),
+            roblox.Vector3.new(-218, 0, iz),
+            w,
+            false,
+            0.44
+        )
+        buildCrosswalk(
+            landmarks,
+            "Crosswalk_TimurW_" .. tostring(iz),
+            roblox.Vector3.new(218, 0, iz),
+            w,
+            false,
+            0.44
+        )
+    end
+    for _, ix in ipairs({ -240, 240 }) do
+        buildCrosswalk(
+            landmarks,
+            "Crosswalk_VeteranN_" .. tostring(ix),
+            roblox.Vector3.new(ix, 0, -230),
+            32,
+            true,
+            0.48
+        )
+        buildCrosswalk(
+            landmarks,
+            "Crosswalk_VeteranS_" .. tostring(ix),
+            roblox.Vector3.new(ix, 0, -190),
+            32,
+            true,
+            0.48
+        )
+        buildCrosswalk(
+            landmarks,
+            "Crosswalk_UtaraN_" .. tostring(ix),
+            roblox.Vector3.new(ix, 0, 90),
+            32,
+            true,
+            0.48
+        )
+        buildCrosswalk(
+            landmarks,
+            "Crosswalk_UtaraS_" .. tostring(ix),
+            roblox.Vector3.new(ix, 0, 134),
+            32,
+            true,
+            0.48
+        )
+        buildCrosswalk(
+            landmarks,
+            "Crosswalk_SelatanN_" .. tostring(ix),
+            roblox.Vector3.new(ix, 0, 398),
+            32,
+            true,
+            0.48
+        )
+        buildCrosswalk(
+            landmarks,
+            "Crosswalk_SelatanS_" .. tostring(ix),
+            roblox.Vector3.new(ix, 0, 442),
+            32,
+            true,
+            0.48
+        )
+    end
+
+    buildDriveway(landmarks, "Driveway_IstanaSouth", roblox.Vector3.new(0, 0, 89), 14, 22, true)
+    buildDriveway(landmarks, "Driveway_IstanaEast", roblox.Vector3.new(197, 0, 20), 52, 22, false)
+    buildDriveway(landmarks, "Driveway_Ministry", roblox.Vector3.new(-278, 0, -40), 42, 22, false)
+    buildDriveway(landmarks, "Driveway_DPR", roblox.Vector3.new(-278, 0, 360), 42, 26, false)
+    buildDriveway(landmarks, "Driveway_Polri", roblox.Vector3.new(278, 0, -60), 42, 24, false)
+    buildDriveway(landmarks, "Driveway_TNI", roblox.Vector3.new(278, 0, 120), 42, 24, false)
+    buildDriveway(landmarks, "Driveway_Press", roblox.Vector3.new(278, 0, 290), 42, 22, false)
+    buildDriveway(landmarks, "Driveway_Hotel", roblox.Vector3.new(-115, 0, -234), 24, 22, true)
+    buildDriveway(landmarks, "Driveway_KPU", roblox.Vector3.new(115, 0, -234), 24, 22, true)
 
     for x = -200, 200, 64 do
         GeometryHelper.buildStreetLamp(landmarks, roblox.Vector3.new(x, 0, 91), 0)
@@ -174,82 +398,114 @@ function LandmarksBuilder.build(mapFolder: any)
     end
 
     for tier = 0, 3 do
-        local sz = 96 - tier * 8
+        local sz = 92 - tier * 10
         GeometryHelper.makePart({
             Name = "Monas_Terrace_" .. tostring(tier),
-            Size = roblox.Vector3.new(sz, 1.4, sz),
-            Position = roblox.Vector3.new(0, 0.9 + tier * 1.4, 265),
+            Size = roblox.Vector3.new(sz, 1.2, sz),
+            Position = roblox.Vector3.new(0, 1.2 + tier * 1.2, 265),
             Color = marble,
             Material = roblox.Enum.Material.Marble,
             Parent = monas,
         })
     end
-    for c = 0, 2 do
-        local cw = 46 + c * 9
+    GeometryHelper.makePart({
+        Name = "Monas_CawanThroat",
+        Size = roblox.Vector3.new(28, 3.4, 28),
+        Position = roblox.Vector3.new(0, 7.1, 265),
+        Color = roblox.Color3.fromRGB(238, 236, 230),
+        Material = roblox.Enum.Material.Marble,
+        Parent = monas,
+    })
+    for c = 0, 3 do
+        local cw = 36 + c * 8
         GeometryHelper.makePart({
             Name = "Monas_CawanTier_" .. tostring(c),
-            Size = roblox.Vector3.new(cw, 4.2, cw),
-            Position = roblox.Vector3.new(0, 8.2 + c * 4.2, 265),
-            Color = roblox.Color3.fromRGB(238, 236, 230),
+            Size = roblox.Vector3.new(cw, 2.8, cw),
+            Position = roblox.Vector3.new(0, 10.2 + c * 2.8, 265),
+            Color = roblox.Color3.fromRGB(242, 240, 234),
             Material = roblox.Enum.Material.Marble,
             Parent = monas,
         })
     end
     GeometryHelper.makePart({
-        Name = "Monas_CawanRim",
-        Size = roblox.Vector3.new(66, 1.6, 66),
-        Position = roblox.Vector3.new(0, 19.6, 265),
+        Name = "Monas_CawanGoldTrim",
+        Size = roblox.Vector3.new(61.6, 0.5, 61.6),
+        Position = roblox.Vector3.new(0, 20.0, 265),
         Color = roblox.Color3.fromRGB(201, 162, 39),
         Material = roblox.Enum.Material.Metal,
         Parent = monas,
     })
+    GeometryHelper.makePart({
+        Name = "Monas_CawanDeck",
+        Size = roblox.Vector3.new(62, 1.1, 62),
+        Position = roblox.Vector3.new(0, 20.8, 265),
+        Color = marble,
+        Material = roblox.Enum.Material.Marble,
+        Parent = monas,
+    })
 
     for seg = 0, 9 do
-        local w = 22 - seg * 1.25
+        local w = 20.5 - seg * 1.12
         GeometryHelper.makePart({
             Name = "Monas_Shaft_" .. tostring(seg),
             Size = roblox.Vector3.new(w, 13.5, w),
-            Position = roblox.Vector3.new(0, 26.5 + seg * 13.4, 265),
+            Position = roblox.Vector3.new(0, 28.1 + seg * 13.5, 265),
             Color = marble,
             Material = roblox.Enum.Material.Marble,
             Parent = monas,
         })
     end
     GeometryHelper.makePart({
+        Name = "Monas_TopGoldBand",
+        Size = roblox.Vector3.new(15.2, 0.8, 15.2),
+        Position = roblox.Vector3.new(0, 156.0, 265),
+        Color = roblox.Color3.fromRGB(201, 162, 39),
+        Material = roblox.Enum.Material.Metal,
+        Parent = monas,
+    })
+    GeometryHelper.makePart({
         Name = "Monas_TopDeck",
-        Size = roblox.Vector3.new(17, 3.2, 17),
-        Position = roblox.Vector3.new(0, 155.5, 265),
+        Size = roblox.Vector3.new(15.0, 2.2, 15.0),
+        Position = roblox.Vector3.new(0, 157.5, 265),
+        Color = marble,
+        Material = roblox.Enum.Material.Marble,
+        Parent = monas,
+    })
+    GeometryHelper.makePart({
+        Name = "Monas_FlamePedestal",
+        Size = roblox.Vector3.new(9.5, 3.0, 9.5),
+        Position = roblox.Vector3.new(0, 160.1, 265),
         Color = roblox.Color3.fromRGB(201, 162, 39),
         Material = roblox.Enum.Material.Metal,
         Parent = monas,
     })
     GeometryHelper.makePart({
         Name = "Monas_FlameBase",
-        Size = roblox.Vector3.new(9, 7, 9),
-        Position = roblox.Vector3.new(0, 160.5, 265),
+        Size = roblox.Vector3.new(7.4, 6.4, 7.4),
+        Position = roblox.Vector3.new(0, 164.8, 265),
         Color = gold,
-        Material = roblox.Enum.Material.Neon,
+        Material = roblox.Enum.Material.Metal,
         Parent = monas,
     })
     GeometryHelper.makePart({
         Name = "Monas_FlameMid",
-        Size = roblox.Vector3.new(6.5, 9, 6.5),
-        Position = roblox.Vector3.new(0, 167.5, 265),
-        Color = roblox.Color3.fromRGB(250, 204, 21),
+        Size = roblox.Vector3.new(5.0, 8.0, 5.0),
+        Position = roblox.Vector3.new(0, 172.0, 265),
+        Color = roblox.Color3.fromRGB(245, 194, 24),
         Material = roblox.Enum.Material.Neon,
         Parent = monas,
     })
     local flameTip = GeometryHelper.makePart({
         Name = "Monas_GoldenFlame",
-        Size = roblox.Vector3.new(3.6, 9, 3.6),
-        Position = roblox.Vector3.new(0, 174.5, 265),
-        Color = roblox.Color3.fromRGB(254, 240, 138),
+        Size = roblox.Vector3.new(2.8, 8.0, 2.8),
+        Position = roblox.Vector3.new(0, 180.0, 265),
+        Color = roblox.Color3.fromRGB(254, 224, 96),
         Material = roblox.Enum.Material.Neon,
         Parent = monas,
     })
     local flameLight = roblox.Instance.new("PointLight")
-    flameLight.Brightness = 2.0
-    flameLight.Range = 95
+    flameLight.Brightness = 0.75
+    flameLight.Range = 30
     flameLight.Color = roblox.Color3.fromRGB(253, 224, 71)
     flameLight.Parent = flameTip
 

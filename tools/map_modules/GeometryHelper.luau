@@ -85,18 +85,25 @@ function GeometryHelper.makeModel(name: string, parent: any): any
     return m
 end
 
-function GeometryHelper.addSign(part: any, text: string, bgColor: any?, textColor: any?)
-    local sg = roblox.Instance.new("SurfaceGui")
-    sg.Face = roblox.Enum.NormalId.Front
-    sg.Parent = part
+function GeometryHelper.addSign(part: any, text: string, bgColor: any?, textColor: any?, face: any?)
+    local faces = if face then { face } else { roblox.Enum.NormalId.Front, roblox.Enum.NormalId.Back }
+    for _, normal in ipairs(faces) do
+        local sg = roblox.Instance.new("SurfaceGui")
+        sg.Face = normal
+        sg.LightInfluence = 0.25
+        sg.SizingMode = roblox.Enum.SurfaceGuiSizingMode.PixelsPerStud
+        sg.PixelsPerStud = 40
+        sg.Parent = part
 
-    local lbl = roblox.Instance.new("TextLabel")
-    lbl.Size = roblox.UDim2.fromScale(1, 1)
-    lbl.BackgroundColor3 = bgColor or roblox.Color3.fromRGB(15, 27, 45)
-    lbl.TextColor3 = textColor or roblox.Color3.fromRGB(201, 162, 39)
-    lbl.Text = text
-    lbl.TextScaled = true
-    lbl.Parent = sg
+        local lbl = roblox.Instance.new("TextLabel")
+        lbl.Size = roblox.UDim2.fromScale(1, 1)
+        lbl.BorderSizePixel = 0
+        lbl.BackgroundColor3 = bgColor or roblox.Color3.fromRGB(15, 27, 45)
+        lbl.TextColor3 = textColor or roblox.Color3.fromRGB(201, 162, 39)
+        lbl.Text = text
+        lbl.TextScaled = true
+        lbl.Parent = sg
+    end
 end
 
 function GeometryHelper.buildPillar(parent: any, pos: any, height: number, radius: number?)
@@ -650,8 +657,8 @@ function GeometryHelper.buildIndonesianFlag(
         Name = "FlagCloth",
         Size = roblox.Vector3.new(12, 2.8, 0.28),
         Position = roblox.Vector3.new(pos.X + 6.4, clothY, pos.Z),
-        Color = roblox.Color3.fromRGB(210, 24, 28),
-        Material = roblox.Enum.Material.Fabric,
+        Color = roblox.Color3.fromRGB(220, 24, 28),
+        Material = roblox.Enum.Material.SmoothPlastic,
         CanCollide = false,
         Parent = m,
     })
@@ -659,8 +666,8 @@ function GeometryHelper.buildIndonesianFlag(
         Name = "FlagClothWhite",
         Size = roblox.Vector3.new(12, 2.8, 0.28),
         Position = roblox.Vector3.new(pos.X + 6.4, clothY - 2.8, pos.Z),
-        Color = roblox.Color3.fromRGB(250, 250, 250),
-        Material = roblox.Enum.Material.Fabric,
+        Color = roblox.Color3.fromRGB(255, 255, 255),
+        Material = roblox.Enum.Material.SmoothPlastic,
         CanCollide = false,
         Parent = m,
     })
