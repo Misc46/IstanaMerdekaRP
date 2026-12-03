@@ -79,12 +79,12 @@ function IstanaMerdekaBuilder.build(mapFolder: any)
         Parent = complex,
     })
 
-    -- Side Window Walls (X = -80 and X = +80)
+    -- Side Window Walls (X = -80 and X = +80, shortened to avoid corner overlap)
     GeometryHelper.buildWindowWall(
         complex,
         "PalaceLeftWall",
         roblox.Vector3.new(-80, 3, -27.5),
-        75,
+        73,
         26,
         2,
         white,
@@ -95,7 +95,7 @@ function IstanaMerdekaBuilder.build(mapFolder: any)
         complex,
         "PalaceRightWall",
         roblox.Vector3.new(80, 3, -27.5),
-        75,
+        73,
         26,
         2,
         white,
@@ -526,7 +526,7 @@ function IstanaMerdekaBuilder.build(mapFolder: any)
     GeometryHelper.makePart({
         Name = "GardenWalkNS",
         Size = roblox.Vector3.new(14, 0.18, 46),
-        Position = roblox.Vector3.new(0, 0.45, -90),
+        Position = roblox.Vector3.new(0, 0.48, -90),
         Color = marble,
         Material = roblox.Enum.Material.Concrete,
         CanCollide = false,
@@ -535,7 +535,7 @@ function IstanaMerdekaBuilder.build(mapFolder: any)
     GeometryHelper.makePart({
         Name = "GardenWalkEW",
         Size = roblox.Vector3.new(150, 0.18, 10),
-        Position = roblox.Vector3.new(0, 0.45, -90),
+        Position = roblox.Vector3.new(0, 0.43, -90),
         Color = marble,
         Material = roblox.Enum.Material.Concrete,
         CanCollide = false,

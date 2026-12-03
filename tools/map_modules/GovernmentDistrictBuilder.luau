@@ -268,8 +268,8 @@ function GovernmentDistrictBuilder.build(mapFolder: any)
         local tilt = 10 + i * 5
         GeometryHelper.makePart({
             Name = "DPR_ShellL_" .. tostring(i),
-            Size = roblox.Vector3.new(14, 22 - i * 2, 74),
-            CFrame = roblox.CFrame.new(-384 + i * 12, 38 + i * 4.5, 360)
+            Size = roblox.Vector3.new(12, 22 - i * 2, 74),
+            CFrame = roblox.CFrame.new(-386 + i * 10.5, 38 + i * 4.5, 360)
                 * roblox.CFrame.Angles(0, 0, math.rad(tilt)),
             Color = greenRoof,
             Material = roblox.Enum.Material.Metal,
@@ -277,8 +277,8 @@ function GovernmentDistrictBuilder.build(mapFolder: any)
         })
         GeometryHelper.makePart({
             Name = "DPR_ShellR_" .. tostring(i),
-            Size = roblox.Vector3.new(14, 22 - i * 2, 74),
-            CFrame = roblox.CFrame.new(-296 - i * 12, 38 + i * 4.5, 360)
+            Size = roblox.Vector3.new(12, 22 - i * 2, 74),
+            CFrame = roblox.CFrame.new(-294 - i * 10.5, 38 + i * 4.5, 360)
                 * roblox.CFrame.Angles(0, 0, math.rad(-tilt)),
             Color = greenRoof,
             Material = roblox.Enum.Material.Metal,

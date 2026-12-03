@@ -28,7 +28,7 @@ local function buildVehicleModel(
     local seat = roblox.Instance.new("VehicleSeat")
     seat.Name = "DriveSeat"
     seat.Size = roblox.Vector3.new(2.2, 0.8, 2.2)
-    seat.Position = roblox.Vector3.new(-w * 0.22, 2.2, -l * 0.12)
+    seat.CFrame = roblox.CFrame.new(roblox.Vector3.new(-w * 0.22, 2.2, -l * 0.12))
     seat.Color = roblox.Color3.fromRGB(30, 30, 34)
     seat.Anchored = false
     seat.CanCollide = true
@@ -143,7 +143,7 @@ local function buildVehicleModel(
         ps.Size = roblox.Vector3.new(1.8, 0.8, 1.8)
         local row = math.floor((i - 1) / 2)
         local col = if i % 2 == 1 then 1 else -1
-        ps.Position = roblox.Vector3.new(col * w * 0.22, 2.2, l * 0.15 * row)
+        ps.CFrame = roblox.CFrame.new(roblox.Vector3.new(col * w * 0.22, 2.2, l * 0.15 * row))
         ps.Anchored = false
         ps.Color = roblox.Color3.fromRGB(36, 36, 40)
         ps.Parent = model

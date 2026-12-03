@@ -109,21 +109,35 @@ function LandmarksBuilder.build(mapFolder: any)
         Parent = landmarks,
     })
 
-    buildRoadWithCurbs(landmarks, "Jalan_MedanMerdekaUtara", roblox.Vector3.new(0, 0, 112), 720, 34, false)
-    buildRoadWithCurbs(landmarks, "Jalan_Veteran", roblox.Vector3.new(0, 0, -210), 720, 30, false)
-    buildRoadWithCurbs(landmarks, "Jalan_MedanMerdekaSelatan", roblox.Vector3.new(0, 0, 420), 720, 34, false)
-    buildRoadWithCurbs(landmarks, "Jalan_MedanMerdekaBarat", roblox.Vector3.new(-240, 0, 100), 820, 34, true)
-    buildRoadWithCurbs(landmarks, "Jalan_MedanMerdekaTimur", roblox.Vector3.new(240, 0, 100), 820, 34, true)
+    buildRoadWithCurbs(landmarks, "Jalan_MedanMerdekaUtara", roblox.Vector3.new(0, 0, 112), 514, 34, false)
+    buildRoadWithCurbs(landmarks, "Jalan_Veteran", roblox.Vector3.new(0, 0, -210), 514, 30, false)
+    buildRoadWithCurbs(landmarks, "Jalan_MedanMerdekaSelatan", roblox.Vector3.new(0, 0, 420), 514, 34, false)
+    buildRoadWithCurbs(
+        landmarks,
+        "Jalan_MedanMerdekaBarat",
+        roblox.Vector3.new(-240, 0.04, 100),
+        820,
+        34,
+        true
+    )
+    buildRoadWithCurbs(
+        landmarks,
+        "Jalan_MedanMerdekaTimur",
+        roblox.Vector3.new(240, 0.04, 100),
+        820,
+        34,
+        true
+    )
 
-    buildRoadWithCurbs(landmarks, "Driveway_IstanaSouth", roblox.Vector3.new(0, 0, 101), 22, 22, true)
-    buildRoadWithCurbs(landmarks, "Driveway_IstanaEast", roblox.Vector3.new(205, 0, 20), 70, 22, false)
-    buildRoadWithCurbs(landmarks, "Driveway_Ministry", roblox.Vector3.new(-275, 0, -40), 70, 22, false)
-    buildRoadWithCurbs(landmarks, "Driveway_DPR", roblox.Vector3.new(-275, 0, 360), 70, 26, false)
-    buildRoadWithCurbs(landmarks, "Driveway_Polri", roblox.Vector3.new(275, 0, -60), 70, 24, false)
-    buildRoadWithCurbs(landmarks, "Driveway_TNI", roblox.Vector3.new(275, 0, 120), 70, 24, false)
-    buildRoadWithCurbs(landmarks, "Driveway_Press", roblox.Vector3.new(275, 0, 290), 70, 22, false)
-    buildRoadWithCurbs(landmarks, "Driveway_Hotel", roblox.Vector3.new(-115, 0, -228), 36, 22, true)
-    buildRoadWithCurbs(landmarks, "Driveway_KPU", roblox.Vector3.new(115, 0, -228), 36, 22, true)
+    buildRoadWithCurbs(landmarks, "Driveway_IstanaSouth", roblox.Vector3.new(0, -0.04, 92), 16, 22, true)
+    buildRoadWithCurbs(landmarks, "Driveway_IstanaEast", roblox.Vector3.new(196, -0.04, 20), 50, 22, false)
+    buildRoadWithCurbs(landmarks, "Driveway_Ministry", roblox.Vector3.new(-278, -0.04, -40), 42, 22, false)
+    buildRoadWithCurbs(landmarks, "Driveway_DPR", roblox.Vector3.new(-278, -0.04, 360), 42, 26, false)
+    buildRoadWithCurbs(landmarks, "Driveway_Polri", roblox.Vector3.new(278, -0.04, -60), 42, 24, false)
+    buildRoadWithCurbs(landmarks, "Driveway_TNI", roblox.Vector3.new(278, -0.04, 120), 42, 24, false)
+    buildRoadWithCurbs(landmarks, "Driveway_Press", roblox.Vector3.new(278, -0.04, 290), 42, 22, false)
+    buildRoadWithCurbs(landmarks, "Driveway_Hotel", roblox.Vector3.new(-115, -0.04, -234), 24, 22, true)
+    buildRoadWithCurbs(landmarks, "Driveway_KPU", roblox.Vector3.new(115, -0.04, -234), 24, 22, true)
 
     for x = -200, 200, 64 do
         GeometryHelper.buildStreetLamp(landmarks, roblox.Vector3.new(x, 0, 91), 0)

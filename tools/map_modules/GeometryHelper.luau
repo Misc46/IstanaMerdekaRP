@@ -31,7 +31,7 @@ function GeometryHelper.makePart(props: {
     if props.CFrame then
         p.CFrame = props.CFrame
     elseif props.Position then
-        p.Position = props.Position
+        p.CFrame = roblox.CFrame.new(props.Position)
     end
     p.Color = props.Color or roblox.Color3.fromRGB(245, 243, 238)
     p.Material = props.Material or roblox.Enum.Material.SmoothPlastic
@@ -66,7 +66,7 @@ function GeometryHelper.makeWedge(props: {
     if props.CFrame then
         w.CFrame = props.CFrame
     elseif props.Position then
-        w.Position = props.Position
+        w.CFrame = roblox.CFrame.new(props.Position)
     end
     w.Color = props.Color or roblox.Color3.fromRGB(245, 243, 238)
     w.Material = props.Material or roblox.Enum.Material.SmoothPlastic
@@ -707,9 +707,9 @@ function GeometryHelper.makeSpawn(parent: any, tag: string, pos: any, teamColor:
     local sp = roblox.Instance.new("SpawnLocation")
     sp.Name = tag
     sp.Size = roblox.Vector3.new(8, 1, 8)
-    sp.Position = pos
+    sp.CFrame = roblox.CFrame.new(pos)
     sp.Anchored = true
-    sp.CanCollide = true
+    sp.CanCollide = false
     sp.Transparency = 1
     sp.Duration = 0
     if teamColor then
