@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="#080d17"/>
+  <rect x="0" y="0" width="1280" height="72" fill="#0f1b2d" stroke="#c9a227" stroke-width="2"/>
+  <text x="32" y="44" fill="#c9a227" font-family="Segoe UI, sans-serif" font-size="22" font-weight="bold">PRESIDEN REPUBLIK INDONESIA • ISTANA MERDEKA</text>
+  <g font-family="Segoe UI, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">
+    <rect x="640" y="18" width="94" height="36" rx="6" fill="#b91c1c"/><text x="687" y="41" fill="#fff">PLAY</text>
+    <rect x="744" y="18" width="94" height="36" rx="6" fill="#182944"/><text x="791" y="41" fill="#fff">JOBS</text>
+    <rect x="848" y="18" width="94" height="36" rx="6" fill="#182944"/><text x="895" y="41" fill="#fff">SHOP</text>
+    <rect x="952" y="18" width="104" height="36" rx="6" fill="#182944"/><text x="1004" y="41" fill="#fff">ELECTIONS</text>
+    <rect x="1066" y="18" width="104" height="36" rx="6" fill="#182944"/><text x="1118" y="41" fill="#fff">RANKS</text>
+    <rect x="1180" y="18" width="84" height="36" rx="6" fill="#182944"/><text x="1222" y="41" fill="#fff">SETTINGS</text>
+  </g>
+  <rect x="260" y="160" width="760" height="400" rx="16" fill="#0f1b2d" stroke="#c9a227" stroke-width="2.5"/>
+  <text x="300" y="230" fill="#f8f7f4" font-family="Segoe UI, sans-serif" font-size="36" font-weight="bold">ISTANA MERDEKA ROLEPLAY</text>
+  <text x="300" y="275" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="16">Authentic Indonesian Government, Paspampres, Polri, TNI &amp; Civic Roleplay</text>
+  <text x="300" y="302" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="16">Central Jakarta • Istana Merdeka • Istana Negara • Monas • DPR RI</text>
+  <rect x="300" y="370" width="250" height="54" rx="8" fill="#b91c1c"/>
+  <text x="425" y="403" fill="#fff" font-family="Segoe UI, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">ENTER JAKARTA PUSAT</text>
+  <rect x="574" y="370" width="250" height="54" rx="8" fill="#c9a227"/>
+  <text x="699" y="403" fill="#0f1b2d" font-family="Segoe UI, sans-serif" font-size="16" font-weight="bold" text-anchor="middle">CHOOSE GOVERNMENT ROLE</text>
+</svg>

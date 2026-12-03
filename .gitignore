@@ -1,0 +1,16 @@
+# Generated build outputs & binary Roblox places
+build/
+dist/
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+
+# Generated Selene Roblox standard library
+roblox.yml
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
