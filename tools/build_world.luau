@@ -54,14 +54,32 @@ end
 
 -- Configure Tropical Jakarta Daylight Lighting
 local lighting = game:GetService("Lighting")
+local sky = roblox.Instance.new("Sky")
+sky.SunAngularSize = 18
+sky.MoonAngularSize = 11
+sky.Parent = lighting
+
 local atmo = roblox.Instance.new("Atmosphere")
-atmo.Density = 0.28
-atmo.Offset = 0.1
+atmo.Density = 0.24
+atmo.Offset = 0.12
 atmo.Color = roblox.Color3.fromRGB(220, 232, 248)
+atmo.Glare = 0.25
+atmo.Haze = 1.2
 atmo.Parent = lighting
 
+local bloom = roblox.Instance.new("BloomEffect")
+bloom.Intensity = 0.32
+bloom.Size = 22
+bloom.Threshold = 1.15
+bloom.Parent = lighting
+
+local cc = roblox.Instance.new("ColorCorrectionEffect")
+cc.Saturation = 0.08
+cc.Contrast = 0.06
+cc.Parent = lighting
+
 local sunRays = roblox.Instance.new("SunRaysEffect")
-sunRays.Intensity = 0.12
+sunRays.Intensity = 0.14
 sunRays.Spread = 0.65
 sunRays.Parent = lighting
 

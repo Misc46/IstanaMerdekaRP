@@ -63,7 +63,7 @@ end
 
 -- Count tagged security assemblies & interactive furnishings
 local doorCount, detectorCount, cctvCount, cpCount = 0, 0, 0, 0
-local terminalCount, sweepCount, seatCount, lightCount = 0, 0, 0, 0
+local terminalCount, sweepCount, seatCount, lightCount, partCount = 0, 0, 0, 0, 0
 for _, desc in ipairs(map:GetDescendants()) do
     if desc:HasTag("SecurityDoor") then
         doorCount += 1
@@ -78,6 +78,9 @@ for _, desc in ipairs(map:GetDescendants()) do
     elseif desc:HasTag("BuildingSweepBeacon") then
         sweepCount += 1
     end
+    if desc:IsA("BasePart") then
+        partCount += 1
+    end
     if desc:IsA("Seat") then
         seatCount += 1
     elseif desc:IsA("PointLight") then
@@ -85,6 +88,7 @@ for _, desc in ipairs(map:GetDescendants()) do
     end
 end
 
+assertTrue(partCount >= 1200, "Expected rich world (>= 1200 BaseParts), got " .. tostring(partCount))
 assertTrue(doorCount >= 20, "Expected >= 20 SecurityDoors, got " .. tostring(doorCount))
 assertTrue(detectorCount >= 8, "Expected >= 8 MetalDetectors, got " .. tostring(detectorCount))
 assertTrue(cctvCount >= 10, "Expected >= 10 CCTVCameras, got " .. tostring(cctvCount))
@@ -96,7 +100,8 @@ assertTrue(lightCount >= 10, "Expected >= 10 PointLights, got " .. tostring(ligh
 
 print(
     string.format(
-        "[VERIFY PASS] dist/IstanaMerdekaRP.rbxl verified! Doors=%d Detectors=%d CCTV=%d Checkpoints=%d Terminals=%d Sweeps=%d Seats=%d Lights=%d Vehicles=%d Teams=%d",
+        "[VERIFY PASS] dist/IstanaMerdekaRP.rbxl verified! Parts=%d Doors=%d Detectors=%d CCTV=%d Checkpoints=%d Terminals=%d Sweeps=%d Seats=%d Lights=%d Vehicles=%d Teams=%d",
+        partCount,
         doorCount,
         detectorCount,
         cctvCount,

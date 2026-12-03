@@ -310,17 +310,25 @@ end
 
 function Service.setCeremonialFlagRaised(raised: boolean)
     for _, pole in ipairs(CollectionService:GetTagged("CeremonialFlag")) do
+        local topY = (pole:GetAttribute("TopY") :: number?) or 46
+        local lowY = (pole:GetAttribute("LowY") :: number?) or 16
         local flag = pole:FindFirstChild("FlagCloth")
+        local flagWhite = pole:FindFirstChild("FlagClothWhite")
         if flag and flag:IsA("BasePart") then
-            local topY = (pole:GetAttribute("TopY") :: number?) or 46
-            local lowY = (pole:GetAttribute("LowY") :: number?) or 16
             local pos = flag.Position
-            local targetPos = Vector3.new(pos.X, if raised then topY else lowY, pos.Z)
+            local targetY = if raised then topY else lowY
             TweenService:Create(
                 flag,
                 TweenInfo.new(4.0, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut),
-                { Position = targetPos }
+                { Position = Vector3.new(pos.X, targetY, pos.Z) }
             ):Play()
+            if flagWhite and flagWhite:IsA("BasePart") then
+                TweenService:Create(
+                    flagWhite,
+                    TweenInfo.new(4.0, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut),
+                    { Position = Vector3.new(pos.X, targetY - 2.8, pos.Z) }
+                ):Play()
+            end
         end
     end
 end
