@@ -16,6 +16,7 @@ Remotes.initServer()
 
 local ServicesFolder = script.Parent:WaitForChild("Services")
 local DataStoreService = require(ServicesFolder.DataStoreService)
+local EnvironmentService = require(ServicesFolder.EnvironmentService)
 local AntiExploitService = require(ServicesFolder.AntiExploitService)
 local GamepassService = require(ServicesFolder.GamepassService)
 local EconomyService = require(ServicesFolder.EconomyService)
@@ -48,6 +49,7 @@ local deps = {
     ElectionService = ElectionService,
 }
 
+EnvironmentService.init()
 DataStoreService.init()
 AntiExploitService.init()
 GamepassService.init()

@@ -1,13 +1,15 @@
 --!strict
 --[[
     build_world.luau
-    Reads build/base.rbxl, configures tropical Jakarta Lighting, Teams,
-    Central Jakarta buildings, interiors, and 7 drivable vehicles, and writes dist/IstanaMerdekaRP.rbxl.
+    Reads build/base.rbxl, installs ForgeGUI PBR MaterialVariants, sets Jakarta Skybox &
+    Future atmospheric Lighting, creates Teams, builds detailed Central Jakarta architecture
+    & interiors + 7 drivable vehicles, and writes dist/IstanaMerdekaRP.rbxl.
 ]]
 
 local fs = require("@lune/fs")
 local roblox = require("@lune/roblox")
 
+local PBRKit = require("./map_modules/PBRKit")
 local IstanaMerdekaBuilder = require("./map_modules/IstanaMerdekaBuilder")
 local IstanaNegaraBuilder = require("./map_modules/IstanaNegaraBuilder")
 local LandmarksBuilder = require("./map_modules/LandmarksBuilder")
@@ -16,6 +18,9 @@ local VehiclesBuilder = require("./map_modules/VehiclesBuilder")
 
 local baseBytes = fs.readFile("build/base.rbxl")
 local game = roblox.deserializePlace(baseBytes)
+
+-- 1. Apply ForgeGUI PBR MaterialVariants into MaterialService
+PBRKit.apply(game)
 
 local workspace = game:GetService("Workspace")
 local mapFolder = workspace:FindFirstChild("Map")
@@ -33,7 +38,7 @@ if not vehiclesFolder then
     vehiclesFolder.Parent = serverStorage
 end
 
--- Populate Teams for all 7 Departments
+-- 2. Populate Teams for all 7 Departments
 local teamsService = game:GetService("Teams")
 local departmentTeams = {
     { name = "High Government", color = roblox.BrickColor.new("Deep orange") },
@@ -52,20 +57,68 @@ for _, td in ipairs(departmentTeams) do
     t.Parent = teamsService
 end
 
--- Configure Tropical Jakarta Daylight Lighting
+-- 3. Configure Tropical Jakarta Capital Lighting, Skybox & Depth Atmosphere
 local lighting = game:GetService("Lighting")
+lighting.Brightness = 2.0
+lighting.ClockTime = 14.4
+lighting.GeographicLatitude = 18.0
+lighting.EnvironmentDiffuseScale = 0.85
+lighting.EnvironmentSpecularScale = 1.0
+lighting.Ambient = roblox.Color3.fromRGB(110, 122, 138)
+lighting.OutdoorAmbient = roblox.Color3.fromRGB(128, 140, 152)
+
+local sky = roblox.Instance.new("Sky")
+sky.Name = "JakartaSky"
+sky.SkyboxFt = "rbxassetid://82012853184321"
+sky.SkyboxBk = "rbxassetid://109608608732603"
+sky.SkyboxLf = "rbxassetid://108148686390874"
+sky.SkyboxRt = "rbxassetid://135267815856936"
+sky.SkyboxUp = "rbxassetid://73224498513964"
+sky.SkyboxDn = "rbxassetid://79563787999759"
+sky.SunAngularSize = 14
+sky.MoonAngularSize = 10
+sky.Parent = lighting
+
 local atmo = roblox.Instance.new("Atmosphere")
+atmo.Name = "JakartaAtmosphere"
 atmo.Density = 0.28
-atmo.Offset = 0.1
-atmo.Color = roblox.Color3.fromRGB(220, 232, 248)
+atmo.Offset = 0.08
+atmo.Color = roblox.Color3.fromRGB(214, 226, 240)
+atmo.Decay = roblox.Color3.fromRGB(190, 206, 226)
+atmo.Glare = 0.24
+atmo.Haze = 2.2
 atmo.Parent = lighting
 
+local bloom = roblox.Instance.new("BloomEffect")
+bloom.Name = "JakartaBloom"
+bloom.Intensity = 0.12
+bloom.Size = 16
+bloom.Threshold = 1.38
+bloom.Parent = lighting
+
+local cc = roblox.Instance.new("ColorCorrectionEffect")
+cc.Name = "JakartaColor"
+cc.Saturation = 0.06
+cc.Contrast = 0.05
+cc.TintColor = roblox.Color3.fromRGB(252, 250, 246)
+cc.Parent = lighting
+
 local sunRays = roblox.Instance.new("SunRaysEffect")
-sunRays.Intensity = 0.12
-sunRays.Spread = 0.65
+sunRays.Name = "JakartaSunRays"
+sunRays.Intensity = 0.06
+sunRays.Spread = 0.55
 sunRays.Parent = lighting
 
--- Build Map & Vehicles
+local dof = roblox.Instance.new("DepthOfFieldEffect")
+dof.Name = "JakartaDepth"
+dof.Enabled = true
+dof.FarIntensity = 0.14
+dof.FocusDistance = 55
+dof.InFocusRadius = 115
+dof.NearIntensity = 0
+dof.Parent = lighting
+
+-- 4. Build Map & Vehicles
 LandmarksBuilder.build(mapFolder)
 IstanaMerdekaBuilder.build(mapFolder)
 IstanaNegaraBuilder.build(mapFolder)
