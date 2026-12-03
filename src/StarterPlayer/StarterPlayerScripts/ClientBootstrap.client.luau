@@ -6,6 +6,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Remotes = require(Shared.Network.Remotes)
@@ -44,7 +45,7 @@ local function onToast(title: string, msg: string)
     HUDController.pushToast(title, msg)
 end
 
-MainMenuController.init(screenGui, initialState, onToast, ElectionUIController.toggle)
+MainMenuController.init(screenGui, initialState, onToast, ElectionUIController.toggle, GPSController.toggle)
 PresidentialUIController.init(screenGui, initialState, onToast)
 CabinetUIController.init(screenGui, initialState, onToast)
 PaspampresUIController.init(screenGui, initialState, onToast)
@@ -72,5 +73,16 @@ HUDController.init(screenGui, initialState, panelCallbacks)
 Remotes.getEvent("OpenPanel").OnClientEvent:Connect(function(panelName)
     if typeof(panelName) == "string" and panelCallbacks[panelName] then
         panelCallbacks[panelName]()
+    end
+end)
+
+UserInputService.InputBegan:Connect(function(input, processed)
+    if processed then
+        return
+    end
+    if input.KeyCode == Enum.KeyCode.M then
+        MainMenuController.toggle()
+    elseif input.KeyCode == Enum.KeyCode.G then
+        GPSController.toggle()
     end
 end)

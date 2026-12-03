@@ -158,11 +158,22 @@ function IstanaNegaraBuilder.build(mapFolder: any)
         Color = white,
         Parent = complex,
     })
-    GeometryHelper.addSign(sign, "ISTANA NEGARA • JAKARTA", white, gold)
+    GeometryHelper.addSign(sign, "ISTANA NEGARA • JAKARTA", roblox.Color3.fromRGB(15, 27, 45), gold)
 
     for i = 0, 9 do
         GeometryHelper.buildPillar(complex, roblox.Vector3.new(-54 + i * 12, 3, -183.5), 24, 1.2)
     end
+    for _, sideX in ipairs({ -35.4, 35.4 }) do
+        GeometryHelper.buildInteriorWainscot(
+            complex,
+            "NegaraWainscot",
+            roblox.Vector3.new(sideX, 3, -148),
+            58,
+            true
+        )
+    end
+    GeometryHelper.buildExecutiveDesk(complex, "StateSecDesk", roblox.Vector3.new(-56, 3.1, -148), 90)
+    GeometryHelper.buildExecutiveDesk(complex, "CabSecDesk", roblox.Vector3.new(56, 3.1, -148), -90)
 
     -- Enclosed Wing Partitions
     GeometryHelper.buildDoorWall(

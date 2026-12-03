@@ -169,14 +169,26 @@ local function buildOfficeBuilding(
         false
     )
 
-    GeometryHelper.makePart({
-        Name = "InteriorDesk_" .. name,
-        Size = roblox.Vector3.new(12, 3, 5),
-        Position = center + roblox.Vector3.new(0, 3, -d * 0.34),
-        Color = roblox.Color3.fromRGB(82, 46, 24),
-        Material = roblox.Enum.Material.Wood,
-        Parent = m,
-    })
+    GeometryHelper.buildInteriorWainscot(
+        m,
+        "WainscotL_" .. name,
+        center + roblox.Vector3.new(-w / 2 + 1.2, 1.5, 0),
+        d - 6,
+        true
+    )
+    GeometryHelper.buildInteriorWainscot(
+        m,
+        "WainscotR_" .. name,
+        center + roblox.Vector3.new(w / 2 - 1.2, 1.5, 0),
+        d - 6,
+        true
+    )
+    GeometryHelper.buildExecutiveDesk(
+        m,
+        "InteriorDesk_" .. name,
+        center + roblox.Vector3.new(0, 1.5, -d * 0.34),
+        0
+    )
     GeometryHelper.buildSeat(
         m,
         "InteriorSeat_" .. name,
@@ -185,6 +197,41 @@ local function buildOfficeBuilding(
         accentColor,
         0
     )
+    GeometryHelper.buildWallSconce(
+        m,
+        "SconceL_" .. name,
+        center + roblox.Vector3.new(-w / 2 + 1.3, 11, 0),
+        90
+    )
+    GeometryHelper.buildWallSconce(
+        m,
+        "SconceR_" .. name,
+        center + roblox.Vector3.new(w / 2 - 1.3, 11, 0),
+        -90
+    )
+    -- Paved Apron + Striped Parking Stalls (matching White House RP Screenshot_2026-12-02_213422.png)
+    GeometryHelper.makePart({
+        Name = "ApronPlaza_" .. name,
+        Size = roblox.Vector3.new(w + 18, 0.35, 16),
+        Position = center + roblox.Vector3.new(0, 0.18, d / 2 + 14),
+        Color = roblox.Color3.fromRGB(242, 238, 232),
+        Material = roblox.Enum.Material.Pavement,
+        Parent = m,
+    })
+    for bay = -2, 2 do
+        if bay ~= 0 then
+            local bx = bay * 10
+            GeometryHelper.makePart({
+                Name = "ParkStripe_" .. tostring(bay),
+                Size = roblox.Vector3.new(0.45, 0.05, 11),
+                Position = center + roblox.Vector3.new(bx, 0.38, d / 2 + 15),
+                Color = roblox.Color3.fromRGB(244, 246, 250),
+                Material = roblox.Enum.Material.SmoothPlastic,
+                CanCollide = false,
+                Parent = m,
+            })
+        end
+    end
     GeometryHelper.makeInteriorLight(m, center + roblox.Vector3.new(0, h - 2, d * 0.18), math.max(w, d), 1.6)
     GeometryHelper.makeInteriorLight(m, center + roblox.Vector3.new(0, h - 2, -d * 0.3), math.max(w, d), 1.6)
     GeometryHelper.buildMetalDetector(m, "Detector_" .. name, center + roblox.Vector3.new(0, 1.5, d / 2 - 7))
@@ -379,8 +426,8 @@ function GovernmentDistrictBuilder.build(mapFolder: any)
         Name = "TNI_ParadeGround",
         Size = roblox.Vector3.new(80, 0.4, 60),
         Position = roblox.Vector3.new(350, 0.2, 200),
-        Color = roblox.Color3.fromRGB(148, 152, 146),
-        Material = roblox.Enum.Material.Concrete,
+        Color = roblox.Color3.fromRGB(242, 238, 232),
+        Material = roblox.Enum.Material.Pavement,
         Parent = tni,
     })
     local tniBay = GeometryHelper.makePart({

@@ -41,10 +41,15 @@
     "Lighting": {
       "$className": "Lighting",
       "$properties": {
-        "Technology": "ShadowMap",
+        "Technology": "Future",
         "GlobalShadows": true,
-        "ClockTime": 9.5,
-        "Brightness": 2.4
+        "ClockTime": 14.4,
+        "GeographicLatitude": 18.0,
+        "Brightness": 2.0,
+        "EnvironmentDiffuseScale": 0.85,
+        "EnvironmentSpecularScale": 1.0,
+        "Ambient": [0.43, 0.48, 0.54],
+        "OutdoorAmbient": [0.50, 0.55, 0.60]
       }
     },
     "Teams": {

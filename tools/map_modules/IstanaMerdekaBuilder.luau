@@ -161,36 +161,75 @@ function IstanaMerdekaBuilder.build(mapFolder: any)
         Parent = complex,
     })
 
-    -- Triangular Pediment & Garuda Sign over Front Portico
-    GeometryHelper.makeWedge({
-        Name = "PedimentSlopeL",
-        Size = roblox.Vector3.new(3, 8, 24),
-        CFrame = roblox.CFrame.new(-12, 34.5, 16) * roblox.CFrame.Angles(0, math.rad(90), 0),
+    -- Classical Colonial Entablature, Golden Garuda Crest & Balustrade Parapet (real Istana Merdeka 1.png silhouette)
+    GeometryHelper.makePart({
+        Name = "PorticoEntablature",
+        Size = roblox.Vector3.new(56, 5.2, 4.4),
+        Position = roblox.Vector3.new(0, 32.8, 15.8),
         Color = white,
+        Material = roblox.Enum.Material.Concrete,
+        Parent = complex,
+    })
+    GeometryHelper.makePart({
+        Name = "PorticoCrownCap",
+        Size = roblox.Vector3.new(58.5, 1.4, 5.4),
+        Position = roblox.Vector3.new(0, 36.1, 15.8),
+        Color = cream,
         Material = roblox.Enum.Material.Marble,
         Parent = complex,
     })
-    GeometryHelper.makeWedge({
-        Name = "PedimentSlopeR",
-        Size = roblox.Vector3.new(3, 8, 24),
-        CFrame = roblox.CFrame.new(12, 34.5, 16) * roblox.CFrame.Angles(0, math.rad(-90), 0),
-        Color = white,
-        Material = roblox.Enum.Material.Marble,
+    -- Sculpted Gold Garuda Pancasila Front Crest
+    for _, side in ipairs({ -1, 1 }) do
+        GeometryHelper.makePart({
+            Name = "GarudaWing_" .. tostring(side),
+            Size = roblox.Vector3.new(3.4, 2.2, 0.5),
+            CFrame = roblox.CFrame.new(side * 2.1, 33.4, 18.25)
+                * roblox.CFrame.Angles(0, 0, math.rad(side * 22)),
+            Color = gold,
+            Material = roblox.Enum.Material.Metal,
+            CanCollide = false,
+            Parent = complex,
+        })
+    end
+    GeometryHelper.makePart({
+        Name = "GarudaShield",
+        Size = roblox.Vector3.new(2.2, 3.0, 0.7),
+        Position = roblox.Vector3.new(0, 33.3, 18.35),
+        Color = gold,
+        Material = roblox.Enum.Material.Metal,
+        CanCollide = false,
         Parent = complex,
     })
-    local pediment = GeometryHelper.makePart({
-        Name = "GarudaPediment",
-        Size = roblox.Vector3.new(44, 6.5, 2.2),
-        Position = roblox.Vector3.new(0, 33.5, 17.2),
-        Color = white,
-        Parent = complex,
-    })
-    GeometryHelper.addSign(
-        pediment,
-        "ISTANA MERDEKA • REPUBLIK INDONESIA",
-        white,
-        roblox.Color3.fromRGB(15, 27, 45)
-    )
+    -- Symmetrical East & West Arched Colonnade Wing Pavilions (1.png layout)
+    for _, side in ipairs({ -1, 1 }) do
+        local wingX = side * 94
+        GeometryHelper.makePart({
+            Name = "WingPlinth_" .. tostring(side),
+            Size = roblox.Vector3.new(24, 3, 22),
+            Position = roblox.Vector3.new(wingX, 1.5, 10),
+            Color = marble,
+            Material = roblox.Enum.Material.Pavement,
+            Parent = complex,
+        })
+        GeometryHelper.buildArchPortal(
+            complex,
+            "WingArch_" .. tostring(side),
+            roblox.Vector3.new(wingX, 3, 10),
+            24,
+            24,
+            3.2,
+            white,
+            false
+        )
+        GeometryHelper.makePart({
+            Name = "WingRoof_" .. tostring(side),
+            Size = roblox.Vector3.new(24.5, 2.2, 22.5),
+            Position = roblox.Vector3.new(wingX, 28.1, 10),
+            Color = cream,
+            Material = roblox.Enum.Material.Marble,
+            Parent = complex,
+        })
+    end
 
     -- 12 Iconic Front Colonial Pillars + Terrace Balustrade
     for i = 0, 11 do
@@ -280,6 +319,21 @@ function IstanaMerdekaBuilder.build(mapFolder: any)
         Parent = complex,
     })
     GeometryHelper.makeInteriorLight(complex, roblox.Vector3.new(0, 26.5, -4), 65, 1.7)
+    for _, sx in ipairs({ -20, 20 }) do
+        GeometryHelper.buildInteriorWainscot(
+            complex,
+            "FoyerWainscot",
+            roblox.Vector3.new(sx, 3, -4),
+            26,
+            true
+        )
+        GeometryHelper.buildWallSconce(
+            complex,
+            "FoyerSconce",
+            roblox.Vector3.new(sx + (if sx < 0 then 0.6 else -0.6), 11, -4),
+            if sx < 0 then 90 else -90
+        )
+    end
 
     -- 2A. Cabinet Meeting Room Furnishings
     GeometryHelper.makePart({
@@ -291,6 +345,31 @@ function IstanaMerdekaBuilder.build(mapFolder: any)
         CanCollide = false,
         Parent = complex,
     })
+    GeometryHelper.buildInteriorWainscot(
+        complex,
+        "CabWainscotW",
+        roblox.Vector3.new(-78.5, 3, -27.5),
+        72,
+        true
+    )
+    GeometryHelper.buildInteriorWainscot(
+        complex,
+        "CabWainscotN",
+        roblox.Vector3.new(-50, 3, -63.5),
+        54,
+        false
+    )
+    for _, wz in ipairs({ -15, -42 }) do
+        GeometryHelper.buildCurtainPair(
+            complex,
+            "CabCurtain_" .. tostring(wz),
+            roblox.Vector3.new(-78.4, 8, wz),
+            14,
+            10,
+            true,
+            roblox.Color3.fromRGB(140, 28, 32)
+        )
+    end
     GeometryHelper.makePart({
         Name = "CabinetConferenceTable",
         Size = roblox.Vector3.new(14, 3, 30),
@@ -388,24 +467,56 @@ function IstanaMerdekaBuilder.build(mapFolder: any)
         { PanelName = "PressBriefing" }
     )
 
-    -- 2C. Presidential Office (RI-1) Furnishings
+    -- 2C. Presidential Office (RI-1) Furnishings (Screenshot_2026-12-02_213335.png executive look)
     GeometryHelper.makePart({
         Name = "OfficeCarpet",
-        Size = roblox.Vector3.new(34, 0.12, 22),
-        Position = roblox.Vector3.new(0, 3.06, -32),
-        Color = roblox.Color3.fromRGB(130, 28, 32),
+        Size = roblox.Vector3.new(38, 0.14, 24),
+        Position = roblox.Vector3.new(0, 3.07, -32),
+        Color = roblox.Color3.fromRGB(36, 62, 118),
         Material = roblox.Enum.Material.Fabric,
         CanCollide = false,
         Parent = complex,
     })
-    GeometryHelper.makePart({
-        Name = "PresidentialDesk",
-        Size = roblox.Vector3.new(10, 3.2, 5),
-        Position = roblox.Vector3.new(0, 4.6, -34),
-        Color = wood,
-        Material = roblox.Enum.Material.Wood,
-        Parent = complex,
-    })
+    GeometryHelper.buildInteriorWainscot(
+        complex,
+        "PresWainscotWN",
+        roblox.Vector3.new(-20.6, 3, -39.5),
+        11,
+        true
+    )
+    GeometryHelper.buildInteriorWainscot(
+        complex,
+        "PresWainscotWS",
+        roblox.Vector3.new(-20.6, 3, -20.5),
+        4,
+        true
+    )
+    GeometryHelper.buildInteriorWainscot(
+        complex,
+        "PresWainscotEN",
+        roblox.Vector3.new(20.6, 3, -39.5),
+        11,
+        true
+    )
+    GeometryHelper.buildInteriorWainscot(
+        complex,
+        "PresWainscotES",
+        roblox.Vector3.new(20.6, 3, -20.5),
+        4,
+        true
+    )
+    GeometryHelper.buildWallSconce(complex, "PresSconceW", roblox.Vector3.new(-20.4, 10.5, -32), 90)
+    GeometryHelper.buildWallSconce(complex, "PresSconceE", roblox.Vector3.new(20.4, 10.5, -32), -90)
+    GeometryHelper.buildCurtainPair(
+        complex,
+        "PresOfficeDrapes",
+        roblox.Vector3.new(0, 8, -44.6),
+        14,
+        14,
+        false,
+        roblox.Color3.fromRGB(24, 42, 82)
+    )
+    GeometryHelper.buildExecutiveDesk(complex, "PresidentialDesk", roblox.Vector3.new(0, 3.1, -34), 0)
     GeometryHelper.buildSeat(
         complex,
         "PresidentDeskChair",
@@ -425,14 +536,30 @@ function IstanaMerdekaBuilder.build(mapFolder: any)
         { PanelName = "President" }
     )
     GeometryHelper.makePart({
-        Name = "PresidentialSofaL",
-        Size = roblox.Vector3.new(3.5, 2.8, 10),
-        Position = roblox.Vector3.new(-14, 4.4, -32),
-        Color = merah,
-        Material = roblox.Enum.Material.Fabric,
+        Name = "PresidentialSofaBase",
+        Size = roblox.Vector3.new(3.6, 1.4, 10),
+        Position = roblox.Vector3.new(-15.5, 3.7, -33),
+        Color = roblox.Color3.fromRGB(224, 214, 194),
+        Material = roblox.Enum.Material.Leather,
         Parent = complex,
     })
-    GeometryHelper.buildIndonesianFlag(complex, "OfficeFlag_RI", roblox.Vector3.new(-6, 3, -41), 10, false)
+    GeometryHelper.makePart({
+        Name = "PresidentialSofaBack",
+        Size = roblox.Vector3.new(1.0, 2.8, 10),
+        Position = roblox.Vector3.new(-17.0, 4.6, -33),
+        Color = roblox.Color3.fromRGB(224, 214, 194),
+        Material = roblox.Enum.Material.Leather,
+        Parent = complex,
+    })
+    GeometryHelper.makePart({
+        Name = "PresidentialCoffeeTable",
+        Size = roblox.Vector3.new(2.8, 1.6, 5.2),
+        Position = roblox.Vector3.new(-10.5, 3.8, -33),
+        Color = wood,
+        Material = roblox.Enum.Material.Wood,
+        Parent = complex,
+    })
+    GeometryHelper.buildIndonesianFlag(complex, "OfficeFlag_RI", roblox.Vector3.new(-19, 3, -41.5), 10, false)
     GeometryHelper.makeInteriorLight(complex, roblox.Vector3.new(0, 26.5, -32), 55, 1.6)
 
     -- 2D. State Banquet Hall Furnishings
@@ -479,19 +606,85 @@ function IstanaMerdekaBuilder.build(mapFolder: any)
         Name = "CeremonyCourtyard_Ground",
         Size = roblox.Vector3.new(190, 0.5, 74),
         Position = roblox.Vector3.new(0, 0.25, 53),
-        Color = roblox.Color3.fromRGB(205, 200, 192),
-        Material = roblox.Enum.Material.Concrete,
+        Color = roblox.Color3.fromRGB(244, 240, 234),
+        Material = roblox.Enum.Material.Pavement,
         Parent = complex,
     })
     GeometryHelper.makePart({
         Name = "Courtyard_CeremonialWalk",
         Size = roblox.Vector3.new(26, 0.12, 72),
         Position = roblox.Vector3.new(0, 0.56, 53),
-        Color = roblox.Color3.fromRGB(235, 232, 224),
+        Color = roblox.Color3.fromRGB(246, 244, 238),
         Material = roblox.Enum.Material.Marble,
         CanCollide = false,
         Parent = complex,
     })
+    for _, lx in ipairs({ -58, 58 }) do
+        GeometryHelper.makePart({
+            Name = "FrontParterreLawn_" .. tostring(lx),
+            Size = roblox.Vector3.new(46, 0.22, 46),
+            Position = roblox.Vector3.new(lx, 0.61, 53),
+            Color = roblox.Color3.fromRGB(238, 246, 232),
+            Material = roblox.Enum.Material.Grass,
+            Parent = complex,
+        })
+    end
+    -- Front East Lawn Fountain (matching real Istana Merdeka right-hand courtyard fountain in 1.png)
+    GeometryHelper.makePart({
+        Name = "FrontFountainRim",
+        Size = roblox.Vector3.new(1.4, 18, 18),
+        CFrame = roblox.CFrame.new(58, 1.0, 53) * roblox.CFrame.Angles(0, 0, math.rad(90)),
+        Shape = roblox.Enum.PartType.Cylinder,
+        Color = marble,
+        Material = roblox.Enum.Material.Marble,
+        Parent = complex,
+    })
+    GeometryHelper.makePart({
+        Name = "FrontFountainWater",
+        Size = roblox.Vector3.new(0.4, 15.2, 15.2),
+        CFrame = roblox.CFrame.new(58, 1.58, 53) * roblox.CFrame.Angles(0, 0, math.rad(90)),
+        Shape = roblox.Enum.PartType.Cylinder,
+        Color = roblox.Color3.fromRGB(56, 189, 248),
+        Material = roblox.Enum.Material.Glass,
+        Transparency = 0.22,
+        Parent = complex,
+    })
+    local frontNozzle = GeometryHelper.makePart({
+        Name = "FrontFountainNozzle",
+        Size = roblox.Vector3.new(5.5, 2.2, 2.2),
+        CFrame = roblox.CFrame.new(58, 3.8, 53) * roblox.CFrame.Angles(0, 0, math.rad(90)),
+        Shape = roblox.Enum.PartType.Cylinder,
+        Color = marble,
+        Material = roblox.Enum.Material.Marble,
+        Parent = complex,
+    })
+    local spray = roblox.Instance.new("ParticleEmitter")
+    spray.Rate = 24
+    spray.Lifetime = roblox.NumberRange.new(0.9, 1.4)
+    spray.Speed = roblox.NumberRange.new(12, 18)
+    spray.Size = roblox.NumberSequence.new(0.45)
+    spray.Parent = frontNozzle
+    -- Subtle marble monument plaque beside central stairs + ceremonial cones outside south gate (1.png)
+    local plaque = GeometryHelper.makePart({
+        Name = "IstanaMerdeka_MonumentPlaque",
+        Size = roblox.Vector3.new(14, 3.2, 1.4),
+        Position = roblox.Vector3.new(-32, 2.1, 24),
+        Color = roblox.Color3.fromRGB(15, 27, 45),
+        Material = roblox.Enum.Material.Marble,
+        Parent = complex,
+    })
+    GeometryHelper.addSign(plaque, "ISTANA MERDEKA • REPUBLIK INDONESIA")
+    for c = -2, 2 do
+        GeometryHelper.makePart({
+            Name = "CeremonyCone_" .. tostring(c),
+            Size = roblox.Vector3.new(1.2, 2.0, 1.2),
+            Position = roblox.Vector3.new(c * 9, 1.0, 93),
+            Color = roblox.Color3.fromRGB(234, 88, 12),
+            Material = roblox.Enum.Material.SmoothPlastic,
+            CanCollide = false,
+            Parent = complex,
+        })
+    end
     -- Flagpole Plinth + True Merah-Putih Ceremonial Flag
     GeometryHelper.makePart({
         Name = "FlagPlinth",
@@ -524,7 +717,7 @@ function IstanaMerdekaBuilder.build(mapFolder: any)
         Name = "PresidentialGarden_Lawn",
         Size = roblox.Vector3.new(190, 0.4, 46),
         Position = roblox.Vector3.new(0, 0.2, -90),
-        Color = roblox.Color3.fromRGB(64, 128, 56),
+        Color = roblox.Color3.fromRGB(238, 246, 232),
         Material = roblox.Enum.Material.Grass,
         Parent = complex,
     })
@@ -532,8 +725,8 @@ function IstanaMerdekaBuilder.build(mapFolder: any)
         Name = "GardenWalkNS",
         Size = roblox.Vector3.new(14, 0.18, 46),
         Position = roblox.Vector3.new(0, 0.48, -90),
-        Color = marble,
-        Material = roblox.Enum.Material.Concrete,
+        Color = roblox.Color3.fromRGB(244, 240, 234),
+        Material = roblox.Enum.Material.Pavement,
         CanCollide = false,
         Parent = complex,
     })
@@ -541,16 +734,16 @@ function IstanaMerdekaBuilder.build(mapFolder: any)
         Name = "GardenWalkEW",
         Size = roblox.Vector3.new(150, 0.18, 10),
         Position = roblox.Vector3.new(0, 0.43, -90),
-        Color = marble,
-        Material = roblox.Enum.Material.Concrete,
+        Color = roblox.Color3.fromRGB(244, 240, 234),
+        Material = roblox.Enum.Material.Pavement,
         CanCollide = false,
         Parent = complex,
     })
-    -- Multi-Tier Marble Water Fountain
+    -- Multi-Tier Marble Water Fountain (horizontal upright cylinder rotated around Z!)
     GeometryHelper.makePart({
         Name = "FountainBasin",
-        Size = roblox.Vector3.new(20, 2, 20),
-        Position = roblox.Vector3.new(0, 1.1, -90),
+        Size = roblox.Vector3.new(2, 20, 20),
+        CFrame = roblox.CFrame.new(0, 1.1, -90) * roblox.CFrame.Angles(0, 0, math.rad(90)),
         Shape = roblox.Enum.PartType.Cylinder,
         Color = marble,
         Material = roblox.Enum.Material.Marble,
@@ -558,17 +751,19 @@ function IstanaMerdekaBuilder.build(mapFolder: any)
     })
     GeometryHelper.makePart({
         Name = "FountainWater",
-        Size = roblox.Vector3.new(16, 0.6, 16),
-        Position = roblox.Vector3.new(0, 2.0, -90),
+        Size = roblox.Vector3.new(0.5, 16.5, 16.5),
+        CFrame = roblox.CFrame.new(0, 1.95, -90) * roblox.CFrame.Angles(0, 0, math.rad(90)),
+        Shape = roblox.Enum.PartType.Cylinder,
         Color = roblox.Color3.fromRGB(56, 189, 248),
         Material = roblox.Enum.Material.Glass,
-        Transparency = 0.25,
+        Transparency = 0.22,
         Parent = complex,
     })
     GeometryHelper.makePart({
         Name = "FountainSpire",
-        Size = roblox.Vector3.new(4, 7, 4),
-        Position = roblox.Vector3.new(0, 4.5, -90),
+        Size = roblox.Vector3.new(7, 3.6, 3.6),
+        CFrame = roblox.CFrame.new(0, 4.5, -90) * roblox.CFrame.Angles(0, 0, math.rad(90)),
+        Shape = roblox.Enum.PartType.Cylinder,
         Color = gold,
         Material = roblox.Enum.Material.Metal,
         Parent = complex,

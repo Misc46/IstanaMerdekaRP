@@ -1,0 +1,153 @@
+{
+  "version": 2,
+  "project": "IstanaMerdekaRP",
+  "updated": "2026-12-03T14:06:00+07:00",
+  "game_style": "roblox",
+  "art_direction": "grounded modern realistic Roblox semi-realism inspired by Central Jakarta neoclassical architecture (Istana Merdeka, Monas, Gedung Nusantara) and metropolitan capital roleplay; clean multi-pane windows, limestone moldings, dark semi-wet specular asphalt avenues, warm stone pavers, lush tropical foliage, humid daylight atmosphere, dark obsidian-and-gold UI",
+  "palette": [
+    "#F2EFE9",
+    "#242830",
+    "#C7C2B6",
+    "#3D6B39",
+    "#D4A537",
+    "#0F172A",
+    "#B91C1C",
+    "#C8D8E8"
+  ],
+  "material_language": "subtle weathered colonial white painted lime stucco, brushed heritage brass and bronze trim, polished marble steps, dark semi-wet asphalt aggregate with crisp reflections, and manicured tropical foliage",
+  "reference": {
+    "supplied": true,
+    "capture_path": "C:\\Users\\Miscelouis\\Downloads\\Roblox ref",
+    "note": "Quality bar target (not literal 1:1 recreation)"
+  },
+  "style_refs": [],
+  "style_id": "74e1940d-6133-4719-bbcc-5cc1ec543a52",
+  "style_version": 1,
+  "publishing_destination": {
+    "platform": "roblox",
+    "connection_id": "68d14bfa-4457-4421-906f-a60d7d239c66",
+    "label": "Roblox account",
+    "creator": {
+      "type": "user",
+      "id": "6227737530"
+    }
+  },
+  "decisions": [
+    {
+      "asked": "2026-12-03",
+      "topic": "scope",
+      "answer": "Full world graphics + modern Nusantara HUD/UI overhaul",
+      "by": "user"
+    },
+    {
+      "asked": "2026-12-03",
+      "topic": "spend",
+      "answer": "Authorize ForgeGUI generation & Roblox publishing (uncapped) + architectural rebuild",
+      "by": "user"
+    },
+    {
+      "asked": "2026-12-03",
+      "topic": "fidelity_pass",
+      "answer": "References represent target modern Roblox visual quality bar rather than a literal recreation loop",
+      "by": "user"
+    }
+  ],
+  "run": {
+    "run_id": "5292e51c-6c50-4e3e-9fd3-c4595e1a77bf",
+    "revision": 1,
+    "place_context": "unbound (PlaceId=0 local .rbxl)"
+  },
+  "assets": [
+    {
+      "key": "mat.asphalt",
+      "kind": "material_pbr_bundle",
+      "request_id": "imrp-mat-asphalt-v1",
+      "job_id": "f52d30a6-a3a1-4699-a04f-bbafadd4beff",
+      "artifact_ref": "mcp-artifact:f52d30a6-a3a1-4699-a04f-bbafadd4beff:0",
+      "maps": {
+        "color": { "roblox_asset_id": "121847239698834", "publication_id": "9ddce050-9cf4-4eb1-84d4-aec2f3b2beed" },
+        "normal": { "roblox_asset_id": "96454349470552", "publication_id": "31d6f5f6-c9ca-46dc-9775-9233c034f24f" },
+        "roughness": { "roblox_asset_id": "85491418790403", "publication_id": "60a34156-2cbc-400d-b3bb-90c15cef55bf" }
+      },
+      "studio_path": "MaterialService.Jakarta_AsphaltPBR",
+      "verified": "Studio Edit & Play screenshots 2026-12-03",
+      "status": "verified"
+    },
+    {
+      "key": "mat.paver",
+      "kind": "material_pbr_bundle",
+      "request_id": "imrp-mat-paver-v1",
+      "job_id": "ccb1f556-ba1e-4206-ac79-13c037198ebb",
+      "artifact_ref": "mcp-artifact:ccb1f556-ba1e-4206-ac79-13c037198ebb:0",
+      "maps": {
+        "color": { "roblox_asset_id": "137705667770840", "publication_id": "14437944-b801-49bb-91c7-b3b601b25a82" },
+        "normal": { "roblox_asset_id": "118505480195446", "publication_id": "5a27ce0f-df5e-480e-9b31-0a29990096b8" },
+        "roughness": { "roblox_asset_id": "114677342071222", "publication_id": "c4540088-25fb-4f79-a62b-fa55c45f11cb" }
+      },
+      "studio_path": "MaterialService.Jakarta_PaverWalkPBR",
+      "verified": "Studio Edit & Play screenshots 2026-12-03",
+      "status": "verified"
+    },
+    {
+      "key": "mat.stucco",
+      "kind": "material_pbr_bundle",
+      "request_id": "imrp-mat-stucco-v1",
+      "job_id": "ec2c6690-2175-4093-bfc3-4626cc7d5c86",
+      "artifact_ref": "mcp-artifact:ec2c6690-2175-4093-bfc3-4626cc7d5c86:0",
+      "maps": {
+        "color": { "roblox_asset_id": "133949343349573", "publication_id": "317463f9-c62b-4e7f-ba22-1d91b9f38e4d" },
+        "normal": { "roblox_asset_id": "100826230514189", "publication_id": "6854bedc-d860-43d0-a4e4-aafd7f4c5601" },
+        "roughness": { "roblox_asset_id": "140147274494582", "publication_id": "ffbdbdaf-a3f1-436a-81c4-46e65fd6caa5" }
+      },
+      "studio_path": "MaterialService.Palace_StuccoMarblePBR",
+      "verified": "Studio Edit & Play screenshots 2026-12-03",
+      "status": "verified"
+    },
+    {
+      "key": "mat.lawn",
+      "kind": "material_pbr_bundle",
+      "request_id": "imrp-mat-lawn-v1",
+      "job_id": "5eb77a90-d751-4325-a1d5-206b5b67194e",
+      "artifact_ref": "mcp-artifact:5eb77a90-d751-4325-a1d5-206b5b67194e:0",
+      "maps": {
+        "color": { "roblox_asset_id": "83241036381457", "publication_id": "349710ba-c937-4084-9eb4-fe1c19f7ef6c" },
+        "normal": { "roblox_asset_id": "101829376967417", "publication_id": "46c75774-3940-439f-84c1-95669457c25a" },
+        "roughness": { "roblox_asset_id": "105090475390082", "publication_id": "501e02be-9cda-48a1-b188-4a4f43222792" }
+      },
+      "studio_path": "MaterialService.Jakarta_GrassLawnPBR",
+      "verified": "Studio Edit & Play screenshots 2026-12-03",
+      "status": "verified"
+    },
+    {
+      "key": "sky.jakarta",
+      "kind": "skybox_cubemap",
+      "request_id": "imrp-sky-jakarta-v1",
+      "job_id": "ef7acdf8-5d0e-46a2-be55-5f23e68f22d5",
+      "artifact_ref": "mcp-artifact:ef7acdf8-5d0e-46a2-be55-5f23e68f22d5:0",
+      "faces": {
+        "SkyboxFt": { "roblox_asset_id": "82012853184321", "publication_id": "d4cba76a-563d-4734-ac21-dafce860cd66" },
+        "SkyboxBk": { "roblox_asset_id": "109608608732603", "publication_id": "b18351bf-83d1-4b15-abcf-d4aa9f30be49" },
+        "SkyboxLf": { "roblox_asset_id": "108148686390874", "publication_id": "684fa67d-a265-4f4a-9064-b3af5959ad10" },
+        "SkyboxRt": { "roblox_asset_id": "135267815856936", "publication_id": "b2cf19a1-ce3a-4a98-9ea0-c3176a543d0d" },
+        "SkyboxUp": { "roblox_asset_id": "73224498513964", "publication_id": "e3c5169b-604a-4f95-b8f2-57a324c05e0b" },
+        "SkyboxDn": { "roblox_asset_id": "79563787999759", "publication_id": "cff5681f-0641-412f-891b-9664ab2a3c94" }
+      },
+      "studio_path": "Lighting.JakartaSky",
+      "verified": "Studio Edit & Play screenshots 2026-12-03",
+      "status": "verified"
+    },
+    { "key": "mat.carpet", "kind": "material_tile", "request_id": "imrp-mat-carpet-v1", "status": "failed", "error_code": "insufficient_credits" },
+    { "key": "hero.garuda_crest", "kind": "model_3d", "status": "planned", "note": "Unbuilt pending ForgeGUI credits; procedural blockout crest active" },
+    { "key": "hero.fountain", "kind": "model_3d", "status": "planned", "note": "Unbuilt pending ForgeGUI credits; procedural fountain active" },
+    { "key": "prop.banyan_tree", "kind": "model_3d", "status": "planned", "note": "Unbuilt pending ForgeGUI credits; multi-cluster procedural tree active" },
+    { "key": "prop.palm_tree", "kind": "model_3d", "status": "planned", "note": "Unbuilt pending ForgeGUI credits; multi-frond procedural palm active" },
+    { "key": "prop.traffic_light", "kind": "model_3d", "status": "planned", "note": "Unbuilt pending ForgeGUI credits; procedural cantilever signal active" },
+    { "key": "prop.colonial_lamp", "kind": "model_3d", "status": "planned", "note": "Unbuilt pending ForgeGUI credits; procedural twin-globe lamp active" },
+    { "key": "prop.guard_booth", "kind": "model_3d", "status": "planned", "note": "Unbuilt pending ForgeGUI credits; detailed architectural booth active" },
+    { "key": "prop.park_bench", "kind": "model_3d", "status": "planned", "note": "Unbuilt pending ForgeGUI credits; detailed park bench active" },
+    { "key": "prop.presidential_desk", "kind": "model_3d", "status": "planned", "note": "Unbuilt pending ForgeGUI credits; detailed executive desk active" },
+    { "key": "prop.executive_chair", "kind": "model_3d", "status": "planned", "note": "Unbuilt pending ForgeGUI credits; detailed leather armchair active" },
+    { "key": "prop.palace_chandelier", "kind": "model_3d", "status": "planned", "note": "Unbuilt pending ForgeGUI credits; procedural chandelier active" },
+    { "key": "vehicle.presidential_sedan", "kind": "model_3d", "status": "planned", "note": "Unbuilt pending ForgeGUI credits; upgraded wedged sedan body active" }
+  ]
+}

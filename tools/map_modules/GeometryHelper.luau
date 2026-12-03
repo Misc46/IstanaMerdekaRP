@@ -215,12 +215,13 @@ function GeometryHelper.buildWindowWall(
 )
     local rot = if alongZ then math.rad(90) else 0
     local cf = roblox.CFrame.new(baseCenterPos) * roblox.CFrame.Angles(0, rot, 0)
-    local trimColor = roblox.Color3.fromRGB(228, 225, 218)
-    local glassColor = roblox.Color3.fromRGB(115, 160, 195)
-    local frameColor = roblox.Color3.fromRGB(30, 41, 59)
+    local trimColor = roblox.Color3.fromRGB(246, 244, 238)
+    local sillColor = roblox.Color3.fromRGB(224, 220, 212)
+    local glassColor = roblox.Color3.fromRGB(38, 60, 84)
+    local sashColor = roblox.Color3.fromRGB(244, 242, 236)
 
-    local sillH = math.min(4.2, height * 0.2)
-    local winH = height * 0.52
+    local sillH = math.min(4.8, height * 0.22)
+    local winH = height * 0.50
     local headH = height - sillH - winH
 
     GeometryHelper.makePart({
@@ -239,9 +240,25 @@ function GeometryHelper.buildWindowWall(
         Material = roblox.Enum.Material.Concrete,
         Parent = parent,
     })
+    GeometryHelper.makePart({
+        Name = name .. "_PlinthCourse",
+        Size = roblox.Vector3.new(totalWidth + 0.3, 1.5, thickness + 0.36),
+        CFrame = cf * roblox.CFrame.new(0, 0.75, 0),
+        Color = sillColor,
+        Material = roblox.Enum.Material.Marble,
+        Parent = parent,
+    })
+    GeometryHelper.makePart({
+        Name = name .. "_FriezeTrim",
+        Size = roblox.Vector3.new(totalWidth + 0.4, 1.1, thickness + 0.45),
+        CFrame = cf * roblox.CFrame.new(0, height - 0.55, 0),
+        Color = trimColor,
+        Material = roblox.Enum.Material.Marble,
+        Parent = parent,
+    })
 
     local segW = totalWidth / windowCount
-    local pierW = math.max(2.0, segW * 0.34)
+    local pierW = math.max(2.4, segW * 0.38)
     local glassW = segW - pierW
 
     for i = 0, windowCount do
@@ -260,28 +277,128 @@ function GeometryHelper.buildWindowWall(
 
     for i = 1, windowCount do
         local cx = -totalWidth / 2 + (i - 0.5) * segW
+        local midY = sillH + winH / 2
         GeometryHelper.makePart({
             Name = name .. "_Glass_" .. tostring(i),
-            Size = roblox.Vector3.new(glassW, winH, 0.35),
-            CFrame = cf * roblox.CFrame.new(cx, sillH + winH / 2, 0),
+            Size = roblox.Vector3.new(glassW, winH, 0.25),
+            CFrame = cf * roblox.CFrame.new(cx, midY, 0),
             Color = glassColor,
             Material = roblox.Enum.Material.Glass,
-            Transparency = 0.42,
+            Transparency = 0.26,
             Parent = parent,
         })
-        GeometryHelper.makePart({
-            Name = name .. "_Mullion_" .. tostring(i),
-            Size = roblox.Vector3.new(0.4, winH, 0.55),
-            CFrame = cf * roblox.CFrame.new(cx, sillH + winH / 2, 0),
-            Color = frameColor,
-            Material = roblox.Enum.Material.Metal,
-            Parent = parent,
-        })
+        -- Outer architectural window casing (Jambs, Lintel Header, Projecting Sill)
+        for _, side in ipairs({ -1, 1 }) do
+            GeometryHelper.makePart({
+                Name = name .. "_Jamb_" .. tostring(i),
+                Size = roblox.Vector3.new(0.45, winH, thickness + 0.4),
+                CFrame = cf * roblox.CFrame.new(cx + side * (glassW / 2 - 0.15), midY, 0),
+                Color = sashColor,
+                Material = roblox.Enum.Material.SmoothPlastic,
+                CanCollide = false,
+                Parent = parent,
+            })
+        end
         GeometryHelper.makePart({
             Name = name .. "_Sill_" .. tostring(i),
-            Size = roblox.Vector3.new(glassW + 1.0, 0.5, thickness + 0.8),
-            CFrame = cf * roblox.CFrame.new(cx, sillH + 0.25, 0),
+            Size = roblox.Vector3.new(glassW + 1.1, 0.55, thickness + 0.9),
+            CFrame = cf * roblox.CFrame.new(cx, sillH + 0.28, 0),
+            Color = sillColor,
+            Material = roblox.Enum.Material.Marble,
+            Parent = parent,
+        })
+        GeometryHelper.makePart({
+            Name = name .. "_Lintel_" .. tostring(i),
+            Size = roblox.Vector3.new(glassW + 1.2, 0.7, thickness + 0.75),
+            CFrame = cf * roblox.CFrame.new(cx, sillH + winH - 0.25, 0),
             Color = trimColor,
+            Material = roblox.Enum.Material.Marble,
+            Parent = parent,
+        })
+        -- Multi-pane cross muntin bars (1 vertical center + 2 horizontal transoms)
+        GeometryHelper.makePart({
+            Name = name .. "_MullionV_" .. tostring(i),
+            Size = roblox.Vector3.new(0.28, winH - 0.4, 0.48),
+            CFrame = cf * roblox.CFrame.new(cx, midY, 0),
+            Color = sashColor,
+            Material = roblox.Enum.Material.SmoothPlastic,
+            CanCollide = false,
+            Parent = parent,
+        })
+        for _, hy in ipairs({ -winH * 0.17, winH * 0.17 }) do
+            GeometryHelper.makePart({
+                Name = name .. "_TransomH_" .. tostring(i),
+                Size = roblox.Vector3.new(glassW - 0.2, 0.26, 0.48),
+                CFrame = cf * roblox.CFrame.new(cx, midY + hy, 0),
+                Color = sashColor,
+                Material = roblox.Enum.Material.SmoothPlastic,
+                CanCollide = false,
+                Parent = parent,
+            })
+        end
+    end
+end
+
+function GeometryHelper.buildArchPortal(
+    parent: any,
+    name: string,
+    baseCenterPos: any,
+    width: number,
+    height: number,
+    depth: number,
+    wallColor: any,
+    alongZ: boolean
+)
+    local rot = if alongZ then math.rad(90) else 0
+    local cf = roblox.CFrame.new(baseCenterPos) * roblox.CFrame.Angles(0, rot, 0)
+    local pierW = width * 0.24
+    local openW = width - pierW * 2
+    local springY = height * 0.56
+    local topWallH = math.max(3, height * 0.2)
+
+    for _, side in ipairs({ -1, 1 }) do
+        GeometryHelper.makePart({
+            Name = name .. "_Pier",
+            Size = roblox.Vector3.new(pierW, springY + topWallH, depth),
+            CFrame = cf * roblox.CFrame.new(side * (width / 2 - pierW / 2), (springY + topWallH) / 2, 0),
+            Color = wallColor,
+            Material = roblox.Enum.Material.Concrete,
+            Parent = parent,
+        })
+        GeometryHelper.makePart({
+            Name = name .. "_PierCap",
+            Size = roblox.Vector3.new(pierW + 0.6, 0.9, depth + 0.6),
+            CFrame = cf * roblox.CFrame.new(side * (width / 2 - pierW / 2), springY, 0),
+            Color = roblox.Color3.fromRGB(228, 224, 216),
+            Material = roblox.Enum.Material.Marble,
+            Parent = parent,
+        })
+    end
+
+    GeometryHelper.makePart({
+        Name = name .. "_Entablature",
+        Size = roblox.Vector3.new(width + 0.6, topWallH, depth + 0.4),
+        CFrame = cf * roblox.CFrame.new(0, height - topWallH / 2, 0),
+        Color = wallColor,
+        Material = roblox.Enum.Material.Concrete,
+        Parent = parent,
+    })
+
+    local rad = openW / 2
+    local archSteps = 6
+    for s = 1, archSteps do
+        local a0 = math.pi * (s - 1) / archSteps
+        local a1 = math.pi * s / archSteps
+        local amid = (a0 + a1) / 2
+        local segLen = math.pi * rad / archSteps + 0.4
+        local ax = -math.cos(amid) * rad
+        local ay = springY + math.sin(amid) * (rad * 0.72)
+        local tilt = math.atan2(math.sin(a1) - math.sin(a0), -(math.cos(a1) - math.cos(a0)))
+        GeometryHelper.makePart({
+            Name = name .. "_ArchVoussoir_" .. tostring(s),
+            Size = roblox.Vector3.new(segLen, 1.4, depth + 0.25),
+            CFrame = cf * roblox.CFrame.new(ax, ay, 0) * roblox.CFrame.Angles(0, 0, tilt),
+            Color = roblox.Color3.fromRGB(234, 230, 222),
             Material = roblox.Enum.Material.Marble,
             Parent = parent,
         })
@@ -541,81 +658,114 @@ function GeometryHelper.buildTree(parent: any, pos: any, variant: string?)
     local m = GeometryHelper.makeModel("Tree_" .. kind, parent)
 
     if kind == "Palm" then
-        GeometryHelper.makePart({
-            Name = "PalmTrunk",
-            Size = roblox.Vector3.new(24, 1.6, 1.6),
-            CFrame = roblox.CFrame.new(pos + roblox.Vector3.new(0, 12, 0))
-                * roblox.CFrame.Angles(0, 0, math.rad(90)),
-            Shape = roblox.Enum.PartType.Cylinder,
-            Color = roblox.Color3.fromRGB(110, 82, 58),
-            Material = roblox.Enum.Material.Wood,
-            Parent = m,
-        })
-        for a = 0, 5 do
-            local ang = math.rad(a * 60)
+        for s = 0, 3 do
+            local drift = (s - 1.5) * 0.25
             GeometryHelper.makePart({
-                Name = "PalmFrond_" .. tostring(a),
-                Size = roblox.Vector3.new(2.4, 0.5, 9),
-                CFrame = roblox.CFrame.new(pos + roblox.Vector3.new(0, 23.8, 0))
-                    * roblox.CFrame.Angles(0, ang, 0)
-                    * roblox.CFrame.new(0, 0, 4.2)
-                    * roblox.CFrame.Angles(math.rad(-18), 0, 0),
-                Color = roblox.Color3.fromRGB(46, 118, 42),
-                Material = roblox.Enum.Material.Grass,
-                CanCollide = false,
+                Name = "PalmTrunk_" .. tostring(s),
+                Size = roblox.Vector3.new(6.4, 1.5 - s * 0.14, 1.5 - s * 0.14),
+                CFrame = roblox.CFrame.new(pos + roblox.Vector3.new(drift, 3.1 + s * 6.0, 0))
+                    * roblox.CFrame.Angles(0, 0, math.rad(90 + (s - 1.5) * 2.5)),
+                Shape = roblox.Enum.PartType.Cylinder,
+                Color = roblox.Color3.fromRGB(108, 82, 58),
+                Material = roblox.Enum.Material.Wood,
                 Parent = m,
             })
         end
+        for a = 0, 9 do
+            local ang = math.rad(a * 36 + 12)
+            local pitch = if a % 2 == 0 then -14 else -28
+            local frondBase = GeometryHelper.makePart({
+                Name = "PalmFrond_" .. tostring(a),
+                Size = roblox.Vector3.new(1.8, 0.35, 6.8),
+                CFrame = roblox.CFrame.new(pos + roblox.Vector3.new(0.2, 24.4, 0))
+                    * roblox.CFrame.Angles(0, ang, 0)
+                    * roblox.CFrame.new(0, 0, 3.2)
+                    * roblox.CFrame.Angles(math.rad(pitch), 0, 0),
+                Color = roblox.Color3.fromRGB(48, 108, 42),
+                Material = roblox.Enum.Material.LeafyGrass,
+                CanCollide = false,
+                Parent = m,
+            })
+            frondBase:AddTag("CanopySway")
+            local tip = GeometryHelper.makePart({
+                Name = "PalmTip_" .. tostring(a),
+                Size = roblox.Vector3.new(1.3, 0.28, 5.2),
+                CFrame = roblox.CFrame.new(pos + roblox.Vector3.new(0.2, 23.4, 0))
+                    * roblox.CFrame.Angles(0, ang, 0)
+                    * roblox.CFrame.new(0, 0, 8.2)
+                    * roblox.CFrame.Angles(math.rad(pitch - 20), 0, 0),
+                Color = roblox.Color3.fromRGB(60, 122, 50),
+                Material = roblox.Enum.Material.LeafyGrass,
+                CanCollide = false,
+                Parent = m,
+            })
+            tip:AddTag("CanopySway")
+        end
     elseif kind == "Hedge" then
         GeometryHelper.makePart({
+            Name = "HedgeCurb",
+            Size = roblox.Vector3.new(10.8, 0.6, 4.2),
+            Position = pos + roblox.Vector3.new(0, 0.3, 0),
+            Color = roblox.Color3.fromRGB(230, 226, 218),
+            Material = roblox.Enum.Material.Pavement,
+            Parent = m,
+        })
+        GeometryHelper.makePart({
             Name = "HedgeBlock",
-            Size = roblox.Vector3.new(10, 3.2, 3.5),
-            Position = pos + roblox.Vector3.new(0, 1.6, 0),
-            Color = roblox.Color3.fromRGB(42, 102, 42),
-            Material = roblox.Enum.Material.Grass,
+            Size = roblox.Vector3.new(10.0, 2.8, 3.4),
+            Position = pos + roblox.Vector3.new(0, 1.9, 0),
+            Color = roblox.Color3.fromRGB(46, 98, 42),
+            Material = roblox.Enum.Material.LeafyGrass,
             Parent = m,
         })
     else
         GeometryHelper.makePart({
             Name = "Trunk",
-            Size = roblox.Vector3.new(14, 2.4, 2.4),
-            CFrame = roblox.CFrame.new(pos + roblox.Vector3.new(0, 7, 0))
+            Size = roblox.Vector3.new(14.5, 2.6, 2.6),
+            CFrame = roblox.CFrame.new(pos + roblox.Vector3.new(0, 7.2, 0))
                 * roblox.CFrame.Angles(0, 0, math.rad(90)),
             Shape = roblox.Enum.PartType.Cylinder,
-            Color = roblox.Color3.fromRGB(92, 62, 40),
+            Color = roblox.Color3.fromRGB(88, 60, 40),
             Material = roblox.Enum.Material.Wood,
             Parent = m,
         })
-        GeometryHelper.makePart({
-            Name = "CanopyMain",
-            Size = roblox.Vector3.new(14, 9, 14),
-            Position = pos + roblox.Vector3.new(0, 15, 0),
-            Shape = roblox.Enum.PartType.Ball,
-            Color = roblox.Color3.fromRGB(48, 114, 44),
-            Material = roblox.Enum.Material.Grass,
-            CanCollide = false,
-            Parent = m,
-        })
-        GeometryHelper.makePart({
-            Name = "CanopySub1",
-            Size = roblox.Vector3.new(10, 7, 10),
-            Position = pos + roblox.Vector3.new(4, 13.5, -3),
-            Shape = roblox.Enum.PartType.Ball,
-            Color = roblox.Color3.fromRGB(58, 128, 52),
-            Material = roblox.Enum.Material.Grass,
-            CanCollide = false,
-            Parent = m,
-        })
-        GeometryHelper.makePart({
-            Name = "CanopySub2",
-            Size = roblox.Vector3.new(10, 7, 10),
-            Position = pos + roblox.Vector3.new(-4, 14, 3),
-            Shape = roblox.Enum.PartType.Ball,
-            Color = roblox.Color3.fromRGB(42, 102, 38),
-            Material = roblox.Enum.Material.Grass,
-            CanCollide = false,
-            Parent = m,
-        })
+        for _, branch in ipairs({
+            { rx = 25, rz = 72, ox = 1.6, oz = 0 },
+            { rx = -22, rz = 108, ox = -1.6, oz = 1.1 },
+            { rx = 18, rz = 95, ox = 0, oz = -1.5 },
+        }) do
+            GeometryHelper.makePart({
+                Name = "Branch",
+                Size = roblox.Vector3.new(8.5, 1.1, 1.1),
+                CFrame = roblox.CFrame.new(pos + roblox.Vector3.new(branch.ox, 12.2, branch.oz))
+                    * roblox.CFrame.Angles(math.rad(branch.rx), 0, math.rad(branch.rz)),
+                Shape = roblox.Enum.PartType.Cylinder,
+                Color = roblox.Color3.fromRGB(88, 60, 40),
+                Material = roblox.Enum.Material.Wood,
+                Parent = m,
+            })
+        end
+        local clusters = {
+            { sz = { 16, 10, 15 }, off = { 0, 17.5, 0 }, col = { 46, 102, 42 } },
+            { sz = { 11, 8, 11 }, off = { 5.5, 15.2, -3.5 }, col = { 58, 118, 50 } },
+            { sz = { 11, 8, 11 }, off = { -5.5, 15.6, 3.2 }, col = { 40, 92, 36 } },
+            { sz = { 10, 7.5, 10 }, off = { 2.5, 15.0, 5.2 }, col = { 52, 112, 46 } },
+            { sz = { 10, 7.5, 10 }, off = { -3.5, 16.0, -5.0 }, col = { 44, 98, 40 } },
+            { sz = { 9, 6.5, 9 }, off = { 0, 20.5, 0.5 }, col = { 64, 126, 54 } },
+        }
+        for idx, cl in ipairs(clusters) do
+            local leaf = GeometryHelper.makePart({
+                Name = "Canopy_" .. tostring(idx),
+                Size = roblox.Vector3.new(cl.sz[1], cl.sz[2], cl.sz[3]),
+                Position = pos + roblox.Vector3.new(cl.off[1], cl.off[2], cl.off[3]),
+                Shape = roblox.Enum.PartType.Ball,
+                Color = roblox.Color3.fromRGB(cl.col[1], cl.col[2], cl.col[3]),
+                Material = roblox.Enum.Material.LeafyGrass,
+                CanCollide = false,
+                Parent = m,
+            })
+            leaf:AddTag("CanopySway")
+        end
     end
     return m
 end
@@ -677,37 +827,255 @@ end
 function GeometryHelper.buildStreetLamp(parent: any, pos: any, rotY: number?)
     local m = GeometryHelper.makeModel("StreetLamp", parent)
     local cf = roblox.CFrame.new(pos) * roblox.CFrame.Angles(0, math.rad(rotY or 0), 0)
-    local metal = roblox.Color3.fromRGB(24, 30, 42)
+    local metal = roblox.Color3.fromRGB(22, 26, 34)
+    local gold = roblox.Color3.fromRGB(201, 162, 39)
     GeometryHelper.makePart({
-        Name = "Pole",
-        Size = roblox.Vector3.new(0.8, 17, 0.8),
-        CFrame = cf * roblox.CFrame.new(0, 8.5, 0),
+        Name = "LampPlinth",
+        Size = roblox.Vector3.new(1.8, 2.2, 1.8),
+        CFrame = cf * roblox.CFrame.new(0, 1.1, 0),
         Color = metal,
         Material = roblox.Enum.Material.Metal,
         Parent = m,
     })
     GeometryHelper.makePart({
+        Name = "Pole",
+        Size = roblox.Vector3.new(0.75, 16.5, 0.75),
+        CFrame = cf * roblox.CFrame.new(0, 9.25, 0),
+        Color = metal,
+        Material = roblox.Enum.Material.Metal,
+        Parent = m,
+    })
+    GeometryHelper.makePart({
+        Name = "CrownCollar",
+        Size = roblox.Vector3.new(1.2, 0.5, 1.2),
+        CFrame = cf * roblox.CFrame.new(0, 16.5, 0),
+        Color = gold,
+        Material = roblox.Enum.Material.Metal,
+        Parent = m,
+    })
+    GeometryHelper.makePart({
         Name = "Arm",
-        Size = roblox.Vector3.new(0.5, 0.5, 4.5),
-        CFrame = cf * roblox.CFrame.new(0, 16.8, 2.0),
+        Size = roblox.Vector3.new(0.45, 0.45, 4.6),
+        CFrame = cf * roblox.CFrame.new(0, 17.3, 2.0),
         Color = metal,
         Material = roblox.Enum.Material.Metal,
         Parent = m,
     })
     local bulb = GeometryHelper.makePart({
         Name = "Bulb",
-        Size = roblox.Vector3.new(1.4, 0.6, 1.8),
-        CFrame = cf * roblox.CFrame.new(0, 16.4, 3.8),
-        Color = roblox.Color3.fromRGB(254, 240, 138),
+        Size = roblox.Vector3.new(1.3, 1.4, 1.3),
+        CFrame = cf * roblox.CFrame.new(0, 16.5, 3.9),
+        Shape = roblox.Enum.PartType.Ball,
+        Color = roblox.Color3.fromRGB(255, 240, 190),
         Material = roblox.Enum.Material.Neon,
         CanCollide = false,
         Parent = m,
     })
     local pl = roblox.Instance.new("PointLight")
-    pl.Brightness = 0.8
+    pl.Brightness = 0.75
     pl.Range = 36
-    pl.Color = roblox.Color3.fromRGB(255, 236, 179)
+    pl.Color = roblox.Color3.fromRGB(255, 234, 176)
     pl.Parent = bulb
+end
+
+function GeometryHelper.buildTrafficLight(parent: any, name: string, pos: any, rotY: number)
+    local m = GeometryHelper.makeModel(name, parent)
+    local cf = roblox.CFrame.new(pos) * roblox.CFrame.Angles(0, math.rad(rotY), 0)
+    local poleColor = roblox.Color3.fromRGB(34, 38, 46)
+    GeometryHelper.makePart({
+        Name = "TrafficBase",
+        Size = roblox.Vector3.new(1.8, 1.4, 1.8),
+        CFrame = cf * roblox.CFrame.new(0, 0.7, 0),
+        Color = poleColor,
+        Material = roblox.Enum.Material.Metal,
+        Parent = m,
+    })
+    GeometryHelper.makePart({
+        Name = "TrafficPole",
+        Size = roblox.Vector3.new(0.95, 18.5, 0.95),
+        CFrame = cf * roblox.CFrame.new(0, 9.5, 0),
+        Color = poleColor,
+        Material = roblox.Enum.Material.Metal,
+        Parent = m,
+    })
+    GeometryHelper.makePart({
+        Name = "TrafficMastArm",
+        Size = roblox.Vector3.new(0.65, 0.65, 16.5),
+        CFrame = cf * roblox.CFrame.new(0, 17.8, 7.8),
+        Color = poleColor,
+        Material = roblox.Enum.Material.Metal,
+        Parent = m,
+    })
+    for _, headZ in ipairs({ 7.5, 13.5 }) do
+        GeometryHelper.makePart({
+            Name = "SignalHousing",
+            Size = roblox.Vector3.new(1.5, 3.8, 1.3),
+            CFrame = cf * roblox.CFrame.new(0, 16.0, headZ),
+            Color = roblox.Color3.fromRGB(18, 20, 24),
+            Material = roblox.Enum.Material.SmoothPlastic,
+            Parent = m,
+        })
+        local lensColor = if headZ > 10
+            then roblox.Color3.fromRGB(34, 197, 94)
+            else roblox.Color3.fromRGB(239, 68, 68)
+        GeometryHelper.makePart({
+            Name = "SignalLens",
+            Size = roblox.Vector3.new(1.62, 0.85, 0.85),
+            CFrame = cf * roblox.CFrame.new(0, if headZ > 10 then 14.9 else 17.0, headZ),
+            Color = lensColor,
+            Material = roblox.Enum.Material.Neon,
+            CanCollide = false,
+            Parent = m,
+        })
+    end
+end
+
+function GeometryHelper.buildWallSconce(parent: any, name: string, pos: any, rotY: number)
+    local m = GeometryHelper.makeModel(name, parent)
+    local cf = roblox.CFrame.new(pos) * roblox.CFrame.Angles(0, math.rad(rotY), 0)
+    GeometryHelper.makePart({
+        Name = "SconcePlate",
+        Size = roblox.Vector3.new(0.9, 1.8, 0.35),
+        CFrame = cf,
+        Color = roblox.Color3.fromRGB(201, 162, 39),
+        Material = roblox.Enum.Material.Metal,
+        CanCollide = false,
+        Parent = m,
+    })
+    local flame = GeometryHelper.makePart({
+        Name = "SconceGlow",
+        Size = roblox.Vector3.new(0.5, 0.8, 0.5),
+        CFrame = cf * roblox.CFrame.new(0, 0.7, 0.5),
+        Color = roblox.Color3.fromRGB(255, 224, 138),
+        Material = roblox.Enum.Material.Neon,
+        CanCollide = false,
+        Parent = m,
+    })
+    local pl = roblox.Instance.new("PointLight")
+    pl.Brightness = 0.65
+    pl.Range = 22
+    pl.Color = roblox.Color3.fromRGB(255, 226, 168)
+    pl.Parent = flame
+end
+
+function GeometryHelper.buildInteriorWainscot(
+    parent: any,
+    name: string,
+    pos: any,
+    length: number,
+    alongZ: boolean,
+    panelColor: any?
+)
+    local rot = if alongZ then math.rad(90) else 0
+    local cf = roblox.CFrame.new(pos) * roblox.CFrame.Angles(0, rot, 0)
+    local col = panelColor or roblox.Color3.fromRGB(244, 242, 236)
+    GeometryHelper.makePart({
+        Name = name .. "_Dado",
+        Size = roblox.Vector3.new(length, 4.4, 0.25),
+        CFrame = cf * roblox.CFrame.new(0, 2.2, 0),
+        Color = col,
+        Material = roblox.Enum.Material.Wood,
+        CanCollide = false,
+        Parent = parent,
+    })
+    GeometryHelper.makePart({
+        Name = name .. "_Rail",
+        Size = roblox.Vector3.new(length + 0.1, 0.35, 0.4),
+        CFrame = cf * roblox.CFrame.new(0, 4.45, 0),
+        Color = roblox.Color3.fromRGB(228, 224, 214),
+        Material = roblox.Enum.Material.Marble,
+        CanCollide = false,
+        Parent = parent,
+    })
+end
+
+function GeometryHelper.buildCurtainPair(
+    parent: any,
+    name: string,
+    pos: any,
+    height: number,
+    spanWidth: number,
+    alongZ: boolean,
+    drapeColor: any
+)
+    local rot = if alongZ then math.rad(90) else 0
+    local cf = roblox.CFrame.new(pos) * roblox.CFrame.Angles(0, rot, 0)
+    GeometryHelper.makePart({
+        Name = name .. "_Rod",
+        Size = roblox.Vector3.new(spanWidth + 2.2, 0.35, 0.35),
+        CFrame = cf * roblox.CFrame.new(0, height - 0.5, 0.3),
+        Color = roblox.Color3.fromRGB(201, 162, 39),
+        Material = roblox.Enum.Material.Metal,
+        CanCollide = false,
+        Parent = parent,
+    })
+    for _, side in ipairs({ -1, 1 }) do
+        GeometryHelper.makePart({
+            Name = name .. "_Drape",
+            Size = roblox.Vector3.new(1.8, height - 0.6, 0.7),
+            CFrame = cf * roblox.CFrame.new(side * (spanWidth / 2 - 0.6), (height - 0.6) / 2, 0.3),
+            Color = drapeColor,
+            Material = roblox.Enum.Material.Fabric,
+            CanCollide = false,
+            Parent = parent,
+        })
+    end
+end
+
+function GeometryHelper.buildExecutiveDesk(parent: any, name: string, pos: any, rotY: number)
+    local m = GeometryHelper.makeModel(name, parent)
+    local cf = roblox.CFrame.new(pos) * roblox.CFrame.Angles(0, math.rad(rotY), 0)
+    local mahogany = roblox.Color3.fromRGB(92, 46, 24)
+    local gold = roblox.Color3.fromRGB(201, 162, 39)
+
+    GeometryHelper.makePart({
+        Name = "DeskBody",
+        Size = roblox.Vector3.new(11, 3.1, 5.2),
+        CFrame = cf * roblox.CFrame.new(0, 1.55, 0),
+        Color = mahogany,
+        Material = roblox.Enum.Material.Wood,
+        Parent = m,
+    })
+    GeometryHelper.makePart({
+        Name = "DeskTopTrim",
+        Size = roblox.Vector3.new(11.6, 0.35, 5.8),
+        CFrame = cf * roblox.CFrame.new(0, 3.25, 0),
+        Color = mahogany,
+        Material = roblox.Enum.Material.Wood,
+        Parent = m,
+    })
+    GeometryHelper.makePart({
+        Name = "LeatherInlay",
+        Size = roblox.Vector3.new(6.8, 0.08, 3.2),
+        CFrame = cf * roblox.CFrame.new(0, 3.45, 0.4),
+        Color = roblox.Color3.fromRGB(24, 42, 78),
+        Material = roblox.Enum.Material.Leather,
+        CanCollide = false,
+        Parent = m,
+    })
+    local monitor = GeometryHelper.makePart({
+        Name = "MonitorScreen",
+        Size = roblox.Vector3.new(3.4, 1.9, 0.2),
+        CFrame = cf * roblox.CFrame.new(-1.8, 4.6, -1.0) * roblox.CFrame.Angles(0, math.rad(14), 0),
+        Color = roblox.Color3.fromRGB(16, 24, 38),
+        Material = roblox.Enum.Material.Glass,
+        Parent = m,
+    })
+    GeometryHelper.addSign(
+        monitor,
+        "RI-1 EXECUTIVE\nSIAGA IV • NORMAL",
+        roblox.Color3.fromRGB(12, 18, 30),
+        roblox.Color3.fromRGB(74, 222, 128)
+    )
+    GeometryHelper.makePart({
+        Name = "DeskLampShade",
+        Size = roblox.Vector3.new(1.4, 0.8, 1.4),
+        CFrame = cf * roblox.CFrame.new(4.1, 4.6, -1.2),
+        Color = gold,
+        Material = roblox.Enum.Material.Metal,
+        CanCollide = false,
+        Parent = m,
+    })
 end
 
 function GeometryHelper.makeSpawn(parent: any, tag: string, pos: any, teamColor: any?)

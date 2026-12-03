@@ -20,7 +20,7 @@ local function buildSidewalkSegments(
     rangeEnd: number,
     gaps: { { number } }
 )
-    local curbColor = roblox.Color3.fromRGB(194, 194, 188)
+    local curbColor = roblox.Color3.fromRGB(242, 238, 232)
     local spans: { { number } } = {}
     local cur = rangeStart
     for _, gap in ipairs(gaps) do
@@ -49,7 +49,7 @@ local function buildSidewalkSegments(
             Size = size,
             CFrame = roblox.CFrame.new(pos),
             Color = curbColor,
-            Material = roblox.Enum.Material.Concrete,
+            Material = roblox.Enum.Material.Pavement,
             Parent = parent,
         })
     end
@@ -64,7 +64,7 @@ local function buildRoadWithDashes(
     alongZ: boolean,
     dashSkipIntervals: { { number } }?
 )
-    local roadColor = roblox.Color3.fromRGB(45, 48, 54)
+    local roadColor = roblox.Color3.fromRGB(224, 228, 236)
     local rot = if alongZ then math.rad(90) else 0
     local cf = roblox.CFrame.new(pos) * roblox.CFrame.Angles(0, rot, 0)
 
@@ -93,15 +93,28 @@ local function buildRoadWithDashes(
             end
         end
         if not skip then
-            GeometryHelper.makePart({
-                Name = name .. "_Dash",
-                Size = roblox.Vector3.new(12, 0.06, 1.0),
-                CFrame = cf * roblox.CFrame.new(xCur, dashTopY, 0),
-                Color = roblox.Color3.fromRGB(248, 250, 252),
-                Material = roblox.Enum.Material.SmoothPlastic,
-                CanCollide = false,
-                Parent = parent,
-            })
+            for _, yellowSide in ipairs({ -0.55, 0.55 }) do
+                GeometryHelper.makePart({
+                    Name = name .. "_YellowCenter",
+                    Size = roblox.Vector3.new(26, 0.05, 0.42),
+                    CFrame = cf * roblox.CFrame.new(xCur, dashTopY, yellowSide),
+                    Color = roblox.Color3.fromRGB(234, 179, 8),
+                    Material = roblox.Enum.Material.SmoothPlastic,
+                    CanCollide = false,
+                    Parent = parent,
+                })
+            end
+            for _, laneSide in ipairs({ -width * 0.25, width * 0.25 }) do
+                GeometryHelper.makePart({
+                    Name = name .. "_LaneDash",
+                    Size = roblox.Vector3.new(10, 0.05, 0.45),
+                    CFrame = cf * roblox.CFrame.new(xCur, dashTopY, laneSide),
+                    Color = roblox.Color3.fromRGB(246, 248, 250),
+                    Material = roblox.Enum.Material.SmoothPlastic,
+                    CanCollide = false,
+                    Parent = parent,
+                })
+            end
         end
         xCur += step
     end
@@ -140,7 +153,7 @@ local function buildDriveway(
     width: number,
     alongZ: boolean
 )
-    local roadColor = roblox.Color3.fromRGB(48, 52, 58)
+    local roadColor = roblox.Color3.fromRGB(224, 228, 236)
     local rot = if alongZ then math.rad(90) else 0
     local cf = roblox.CFrame.new(pos) * roblox.CFrame.Angles(0, rot, 0)
     GeometryHelper.makePart({
@@ -164,8 +177,16 @@ local function buildSkylineTower(
 )
     local m = GeometryHelper.makeModel(name, parent)
     GeometryHelper.makePart({
+        Name = "Podium",
+        Size = roblox.Vector3.new(w + 8, 16, d + 8),
+        Position = pos + roblox.Vector3.new(0, 8, 0),
+        Color = roblox.Color3.fromRGB(228, 226, 220),
+        Material = roblox.Enum.Material.Concrete,
+        Parent = m,
+    })
+    GeometryHelper.makePart({
         Name = "Core",
-        Size = roblox.Vector3.new(w, h, d),
+        Size = roblox.Vector3.new(w - 2, h, d - 2),
         Position = pos + roblox.Vector3.new(0, h / 2, 0),
         Color = color,
         Material = roblox.Enum.Material.Concrete,
@@ -173,17 +194,36 @@ local function buildSkylineTower(
     })
     GeometryHelper.makePart({
         Name = "GlassCurtain",
-        Size = roblox.Vector3.new(w + 0.6, h * 0.86, d + 0.6),
-        Position = pos + roblox.Vector3.new(0, h / 2, 0),
-        Color = roblox.Color3.fromRGB(92, 138, 175),
+        Size = roblox.Vector3.new(w, h * 0.88, d),
+        Position = pos + roblox.Vector3.new(0, h / 2 + 4, 0),
+        Color = roblox.Color3.fromRGB(48, 82, 112),
         Material = roblox.Enum.Material.Glass,
-        Transparency = 0.35,
+        Transparency = 0.25,
+        Parent = m,
+    })
+    for fy = 24, h - 10, 14 do
+        GeometryHelper.makePart({
+            Name = "Spandrel_" .. tostring(fy),
+            Size = roblox.Vector3.new(w + 0.6, 1.4, d + 0.6),
+            Position = pos + roblox.Vector3.new(0, fy, 0),
+            Color = roblox.Color3.fromRGB(148, 160, 174),
+            Material = roblox.Enum.Material.Metal,
+            CanCollide = false,
+            Parent = m,
+        })
+    end
+    GeometryHelper.makePart({
+        Name = "SetbackCrown",
+        Size = roblox.Vector3.new(w * 0.72, 10, d * 0.72),
+        Position = pos + roblox.Vector3.new(0, h + 5, 0),
+        Color = color,
+        Material = roblox.Enum.Material.Concrete,
         Parent = m,
     })
     GeometryHelper.makePart({
-        Name = "Crown",
-        Size = roblox.Vector3.new(w * 0.72, 6, d * 0.72),
-        Position = pos + roblox.Vector3.new(0, h + 3, 0),
+        Name = "CrownBeacon",
+        Size = roblox.Vector3.new(w * 0.45, 2.4, d * 0.45),
+        Position = pos + roblox.Vector3.new(0, h + 11.2, 0),
         Color = roblox.Color3.fromRGB(201, 162, 39),
         Material = roblox.Enum.Material.Metal,
         Parent = m,
@@ -192,21 +232,21 @@ end
 
 function LandmarksBuilder.build(mapFolder: any)
     local landmarks = GeometryHelper.makeModel("CentralJakarta_RoadsAndMonas", mapFolder)
-    local marble = roblox.Color3.fromRGB(244, 242, 236)
-    local stone = roblox.Color3.fromRGB(208, 204, 196)
+    local marble = roblox.Color3.fromRGB(246, 244, 238)
+    local stone = roblox.Color3.fromRGB(242, 238, 232)
     local gold = roblox.Color3.fromRGB(234, 179, 8)
 
     GeometryHelper.makePart({
         Name = "JakartaGround",
-        Size = roblox.Vector3.new(1350, 2, 1250),
-        Position = roblox.Vector3.new(0, -1, 60),
-        Color = roblox.Color3.fromRGB(72, 114, 62),
+        Size = roblox.Vector3.new(3600, 2, 3600),
+        Position = roblox.Vector3.new(0, -1, 100),
+        Color = roblox.Color3.fromRGB(238, 246, 232),
         Material = roblox.Enum.Material.Grass,
         Parent = landmarks,
     })
 
-    local ewSkip = { { -262, -214 }, { 214, 262 } }
-    local nsSkip = { { -232, -188 }, { 88, 136 }, { 396, 444 } }
+    local ewSkip = { { -272, -206 }, { 206, 272 } }
+    local nsSkip = { { -244, -176 }, { 78, 146 }, { 386, 454 } }
 
     buildRoadWithDashes(
         landmarks,
@@ -364,13 +404,31 @@ function LandmarksBuilder.build(mapFolder: any)
     buildDriveway(landmarks, "Driveway_KPU", roblox.Vector3.new(115, 0, -234), 24, 22, true)
 
     for x = -200, 200, 64 do
-        GeometryHelper.buildStreetLamp(landmarks, roblox.Vector3.new(x, 0, 91), 0)
-        GeometryHelper.buildStreetLamp(landmarks, roblox.Vector3.new(x, 0, -191), 180)
+        if x < -26 or x > 12 then
+            GeometryHelper.buildStreetLamp(landmarks, roblox.Vector3.new(x, 0, 91), 0)
+        end
+        if math.abs(x) > 16 then
+            GeometryHelper.buildStreetLamp(landmarks, roblox.Vector3.new(x, 0, -191), 180)
+        end
         GeometryHelper.buildTree(landmarks, roblox.Vector3.new(x + 24, 0, 132), "Palm")
     end
     for z = -160, 380, 75 do
         GeometryHelper.buildStreetLamp(landmarks, roblox.Vector3.new(-219, 0, z), 90)
         GeometryHelper.buildStreetLamp(landmarks, roblox.Vector3.new(219, 0, z), -90)
+    end
+    for _, iz in ipairs({ -210, 112, 420 }) do
+        GeometryHelper.buildTrafficLight(
+            landmarks,
+            "TrafficLight_W_" .. tostring(iz),
+            roblox.Vector3.new(-220, 0, iz - 21),
+            -90
+        )
+        GeometryHelper.buildTrafficLight(
+            landmarks,
+            "TrafficLight_E_" .. tostring(iz),
+            roblox.Vector3.new(220, 0, iz + 21),
+            90
+        )
     end
 
     local monas = GeometryHelper.makeModel("MonasMonument", landmarks)
@@ -379,7 +437,7 @@ function LandmarksBuilder.build(mapFolder: any)
         Size = roblox.Vector3.new(260, 0.6, 240),
         Position = roblox.Vector3.new(0, 0.3, 265),
         Color = stone,
-        Material = roblox.Enum.Material.Concrete,
+        Material = roblox.Enum.Material.Pavement,
         Parent = monas,
     })
     for _, qx in ipairs({ -88, 88 }) do
@@ -388,7 +446,7 @@ function LandmarksBuilder.build(mapFolder: any)
                 Name = "ParkLawn",
                 Size = roblox.Vector3.new(74, 0.3, 74),
                 Position = roblox.Vector3.new(qx, 0.72, qz),
-                Color = roblox.Color3.fromRGB(64, 126, 58),
+                Color = roblox.Color3.fromRGB(238, 246, 232),
                 Material = roblox.Enum.Material.Grass,
                 Parent = monas,
             })
@@ -573,6 +631,16 @@ function LandmarksBuilder.build(mapFolder: any)
         { x = 220, z = 540, w = 64, h = 160, d = 52 },
         { x = -320, z = -380, w = 56, h = 135, d = 50 },
         { x = 320, z = -380, w = 58, h = 155, d = 52 },
+        -- Outer Jakarta Thamrin/Sudirman Misty Horizon Ring
+        { x = -740, z = -360, w = 72, h = 240, d = 64 },
+        { x = -780, z = 120, w = 80, h = 290, d = 68 },
+        { x = -720, z = 460, w = 66, h = 210, d = 60 },
+        { x = 740, z = -340, w = 76, h = 260, d = 66 },
+        { x = 780, z = 180, w = 74, h = 280, d = 64 },
+        { x = 720, z = 480, w = 68, h = 220, d = 60 },
+        { x = -460, z = 780, w = 82, h = 250, d = 70 },
+        { x = 460, z = 780, w = 84, h = 265, d = 70 },
+        { x = 0, z = -660, w = 76, h = 230, d = 64 },
     }
     for idx, ts in ipairs(towerSpecs) do
         buildSkylineTower(

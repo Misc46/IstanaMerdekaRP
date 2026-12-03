@@ -49,48 +49,110 @@ local function buildVehicleModel(
         return part
     end
 
-    -- Chassis
+    -- Chassis & Lower Sill
     addWeldedPart({
         Name = "Chassis",
-        Size = roblox.Vector3.new(w, h * 0.45, l),
-        Position = roblox.Vector3.new(0, 1.8, 0),
+        Size = roblox.Vector3.new(w, h * 0.42, l),
+        Position = roblox.Vector3.new(0, 1.75, 0),
         Color = bodyColor,
         Material = roblox.Enum.Material.Metal,
     })
 
-    -- Cabin
+    -- Cabin & Sloped Windshields (Modern Wedge Silhouette)
     addWeldedPart({
         Name = "Cabin",
-        Size = roblox.Vector3.new(w * 0.9, h * 0.48, l * 0.56),
-        Position = roblox.Vector3.new(0, 1.8 + h * 0.42, l * 0.05),
+        Size = roblox.Vector3.new(w * 0.88, h * 0.46, l * 0.46),
+        Position = roblox.Vector3.new(0, 1.75 + h * 0.40, l * 0.04),
         Color = bodyColor,
         Material = roblox.Enum.Material.Metal,
     })
-
-    -- Windshield
     addWeldedPart({
-        Name = "Windshield",
-        Size = roblox.Vector3.new(w * 0.86, h * 0.38, l * 0.52),
-        Position = roblox.Vector3.new(0, 1.8 + h * 0.42, l * 0.04),
-        Color = roblox.Color3.fromRGB(20, 28, 38),
+        Name = "SideGlass",
+        Size = roblox.Vector3.new(w * 0.90, h * 0.34, l * 0.40),
+        Position = roblox.Vector3.new(0, 1.75 + h * 0.40, l * 0.04),
+        Color = roblox.Color3.fromRGB(16, 22, 30),
         Material = roblox.Enum.Material.Glass,
-        Transparency = 0.35,
+        Transparency = 0.25,
     })
+    local frontSlope = GeometryHelper.makeWedge({
+        Name = "FrontWindshield",
+        Size = roblox.Vector3.new(w * 0.86, h * 0.42, l * 0.14),
+        Position = roblox.Vector3.new(0, 1.75 + h * 0.38, -l * 0.26),
+        Color = roblox.Color3.fromRGB(16, 22, 30),
+        Material = roblox.Enum.Material.Glass,
+        Transparency = 0.25,
+        Anchored = false,
+        Parent = model,
+    })
+    local fWc = roblox.Instance.new("WeldConstraint")
+    fWc.Part0 = seat
+    fWc.Part1 = frontSlope
+    fWc.Parent = frontSlope
 
-    -- 4 Wheels
+    local rearSlope = GeometryHelper.makeWedge({
+        Name = "RearGlass",
+        Size = roblox.Vector3.new(w * 0.86, h * 0.40, l * 0.12),
+        CFrame = roblox.CFrame.new(0, 1.75 + h * 0.38, l * 0.32) * roblox.CFrame.Angles(0, math.rad(180), 0),
+        Color = roblox.Color3.fromRGB(16, 22, 30),
+        Material = roblox.Enum.Material.Glass,
+        Transparency = 0.25,
+        Anchored = false,
+        Parent = model,
+    })
+    local rWc = roblox.Instance.new("WeldConstraint")
+    rWc.Part0 = seat
+    rWc.Part1 = rearSlope
+    rWc.Parent = rearSlope
+
+    -- Chrome Grille & Headlights / Taillights
+    addWeldedPart({
+        Name = "FrontGrille",
+        Size = roblox.Vector3.new(w * 0.48, h * 0.22, 0.25),
+        Position = roblox.Vector3.new(0, 1.65, -l / 2 - 0.05),
+        Color = roblox.Color3.fromRGB(186, 192, 202),
+        Material = roblox.Enum.Material.Metal,
+    })
+    for _, side in ipairs({ -1, 1 }) do
+        addWeldedPart({
+            Name = "Headlight_" .. tostring(side),
+            Size = roblox.Vector3.new(w * 0.18, 0.45, 0.22),
+            Position = roblox.Vector3.new(side * w * 0.35, 1.8, -l / 2 - 0.04),
+            Color = roblox.Color3.fromRGB(248, 250, 252),
+            Material = roblox.Enum.Material.Neon,
+        })
+        addWeldedPart({
+            Name = "Taillight_" .. tostring(side),
+            Size = roblox.Vector3.new(w * 0.22, 0.40, 0.22),
+            Position = roblox.Vector3.new(side * w * 0.34, 1.8, l / 2 + 0.04),
+            Color = roblox.Color3.fromRGB(220, 38, 38),
+            Material = roblox.Enum.Material.Neon,
+        })
+    end
+
+    -- 4 Cylindrical Wheels + Alloy Rims
     local wheelOffsets = {
-        roblox.Vector3.new(-w * 0.48, 1.1, -l * 0.34),
-        roblox.Vector3.new(w * 0.48, 1.1, -l * 0.34),
-        roblox.Vector3.new(-w * 0.48, 1.1, l * 0.34),
-        roblox.Vector3.new(w * 0.48, 1.1, l * 0.34),
+        roblox.Vector3.new(-w * 0.49, 1.1, -l * 0.33),
+        roblox.Vector3.new(w * 0.49, 1.1, -l * 0.33),
+        roblox.Vector3.new(-w * 0.49, 1.1, l * 0.33),
+        roblox.Vector3.new(w * 0.49, 1.1, l * 0.33),
     }
     for idx, off in ipairs(wheelOffsets) do
         addWeldedPart({
             Name = "Wheel_" .. tostring(idx),
-            Size = roblox.Vector3.new(1.1, 2.2, 2.2),
+            Size = roblox.Vector3.new(1.0, 2.2, 2.2),
             Position = off,
-            Color = roblox.Color3.fromRGB(20, 20, 22),
+            Shape = roblox.Enum.PartType.Cylinder,
+            Color = roblox.Color3.fromRGB(22, 22, 26),
             Material = roblox.Enum.Material.Rubber,
+        })
+        addWeldedPart({
+            Name = "Rim_" .. tostring(idx),
+            Size = roblox.Vector3.new(1.06, 1.25, 1.25),
+            Position = off,
+            Shape = roblox.Enum.PartType.Cylinder,
+            Color = roblox.Color3.fromRGB(205, 210, 218),
+            Material = roblox.Enum.Material.Metal,
+            CanCollide = false,
         })
     end
 
